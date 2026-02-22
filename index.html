@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathematics Mastery Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=JetBrains+Mono:wght@300;400;500&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #08090d;
+    --bg2: #0e1018;
+    --bg3: #141620;
+    --bg4: #1a1d2a;
+    --border: #252838;
+    --border2: #2e3248;
+    --gold: #c9a84c;
+    --gold2: #e8c876;
+    --gold3: #f5e0a0;
+    --amber: #e07b2a;
+    --text: #d4d8e8;
+    --text2: #8890aa;
+    --text3: #5a6080;
+    --red: #e05252;
+    --green: #52c084;
+    --blue: #5288c0;
+    --purple: #8a62c0;
+    --teal: #3ab8b0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 17px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* HEADER */
+  .site-header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: linear-gradient(to bottom, rgba(8,9,13,0.98), rgba(8,9,13,0.85));
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .header-brand .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 900;
+    color: var(--gold2);
+    letter-spacing: 0.02em;
+  }
+
+  .header-brand .divider {
+    width: 1px;
+    height: 20px;
+    background: var(--border2);
+  }
+
+  .header-brand .subtitle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .search-wrap {
+    position: relative;
+  }
+
+  .search-input {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    padding: 0.4rem 0.75rem 0.4rem 2rem;
+    border-radius: 4px;
+    width: 220px;
+    outline: none;
+    transition: border-color 0.2s, width 0.3s;
+  }
+
+  .search-input:focus {
+    border-color: var(--gold);
+    width: 280px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 0.6rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text3);
+    font-size: 0.8rem;
+  }
+
+  .progress-badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--gold);
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.25);
+    padding: 0.3rem 0.7rem;
+    border-radius: 20px;
+    white-space: nowrap;
+  }
+
+  /* LAYOUT */
+  .layout {
+    display: flex;
+    padding-top: 60px;
+    min-height: 100vh;
+  }
+
+  /* SIDEBAR */
+  .sidebar {
+    position: fixed;
+    left: 0; top: 60px; bottom: 0;
+    width: 260px;
+    background: var(--bg2);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 1.5rem 0;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border2) transparent;
+  }
+
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+  .sidebar-section {
+    margin-bottom: 0.25rem;
+  }
+
+  .sidebar-layer {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 1.25rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text3);
+    margin-top: 0.75rem;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .sidebar-layer:hover { color: var(--gold); }
+
+  .layer-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 1.25rem 0.35rem 2rem;
+    font-size: 0.85rem;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.15s;
+    text-decoration: none;
+    border-left: 2px solid transparent;
+    margin-left: 0;
+  }
+
+  .sidebar-item:hover {
+    color: var(--text);
+    background: rgba(255,255,255,0.03);
+  }
+
+  .sidebar-item.active {
+    color: var(--gold2);
+    border-left-color: var(--gold);
+    background: rgba(201,168,76,0.05);
+  }
+
+  .sidebar-item.completed .item-check {
+    color: var(--green);
+  }
+
+  .item-check {
+    font-size: 0.7rem;
+    color: var(--border2);
+    flex-shrink: 0;
+  }
+
+  .item-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text3);
+    flex-shrink: 0;
+    min-width: 20px;
+  }
+
+  /* MAIN */
+  .main {
+    margin-left: 260px;
+    flex: 1;
+    padding: 3rem 4rem 6rem;
+    max-width: 1100px;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 4rem 2rem 3rem;
+    position: relative;
+    margin-bottom: 3rem;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 80px; height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+  }
+
+  .hero-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 1rem;
+  }
+
+  .hero-title em {
+    color: var(--gold2);
+    font-style: italic;
+  }
+
+  .hero-desc {
+    font-size: 1.1rem;
+    color: var(--text2);
+    max-width: 560px;
+    margin: 0 auto 2rem;
+    font-weight: 300;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--gold2);
+    display: block;
+  }
+
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text3);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  /* LAYER SECTION */
+  .layer-section {
+    margin-bottom: 4rem;
+    scroll-margin-top: 80px;
+  }
+
+  .layer-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .layer-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem;
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.15;
+    color: var(--gold);
+    min-width: 60px;
+  }
+
+  .layer-info .layer-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.3rem;
+  }
+
+  .layer-info .layer-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .layer-info .layer-why {
+    font-size: 0.9rem;
+    color: var(--text2);
+    margin-top: 0.25rem;
+    font-style: italic;
+  }
+
+  /* TOPIC CARD */
+  .topic-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    margin-bottom: 1.25rem;
+    overflow: hidden;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    scroll-margin-top: 80px;
+  }
+
+  .topic-card:hover {
+    border-color: var(--border2);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+
+  .topic-card.completed {
+    border-color: rgba(82,192,132,0.2);
+  }
+
+  .topic-card.completed .card-header {
+    background: linear-gradient(to right, rgba(82,192,132,0.05), transparent);
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .card-check {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    border: 2px solid var(--border2);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.65rem;
+  }
+
+  .card-check:hover {
+    border-color: var(--green);
+    background: rgba(82,192,132,0.1);
+  }
+
+  .topic-card.completed .card-check {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--bg);
+  }
+
+  .card-meta {
+    flex: 1;
+  }
+
+  .card-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--text3);
+    margin-bottom: 0.15rem;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .card-why-short {
+    font-size: 0.85rem;
+    color: var(--text2);
+    font-style: italic;
+  }
+
+  .card-toggle {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--text3);
+    transition: transform 0.2s;
+    flex-shrink: 0;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .topic-card.open .card-toggle {
+    transform: rotate(180deg);
+    color: var(--gold);
+  }
+
+  .card-body {
+    display: none;
+    padding: 0 1.25rem 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .topic-card.open .card-body {
+    display: block;
+  }
+
+  /* SUBTOPICS */
+  .subtopics {
+    margin: 1rem 0;
+  }
+
+  .subtopic {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+
+  .subtopic:last-child { border-bottom: none; }
+
+  .sub-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold);
+    opacity: 0.6;
+    min-width: 40px;
+    padding-top: 0.1rem;
+  }
+
+  .sub-content {}
+
+  .sub-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.1rem;
+  }
+
+  .sub-why {
+    font-size: 0.82rem;
+    color: var(--text2);
+    font-style: italic;
+  }
+
+  /* RESOURCES */
+  .resources-section {
+    margin-top: 1.25rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+  }
+
+  .resources-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text3);
+    margin-bottom: 0.75rem;
+  }
+
+  .resources-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 0.6rem;
+  }
+
+  .resource-pill {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+  }
+
+  .resource-pill:hover {
+    border-color: var(--border2);
+    background: var(--bg4);
+    transform: translateY(-1px);
+  }
+
+  .resource-pill.yt:hover { border-color: rgba(255,80,80,0.4); }
+  .resource-pill.blog:hover { border-color: rgba(201,168,76,0.4); }
+  .resource-pill.course:hover { border-color: rgba(82,136,192,0.4); }
+  .resource-pill.book:hover { border-color: rgba(138,98,192,0.4); }
+
+  .res-icon {
+    font-size: 0.9rem;
+    flex-shrink: 0;
+  }
+
+  .res-info {}
+
+  .res-type {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.55rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text3);
+    line-height: 1;
+  }
+
+  .resource-pill.yt .res-type { color: #ff5050; }
+  .resource-pill.blog .res-type { color: var(--gold); }
+  .resource-pill.course .res-type { color: var(--blue); }
+  .resource-pill.book .res-type { color: var(--purple); }
+
+  .res-name {
+    font-size: 0.8rem;
+    color: var(--text);
+    line-height: 1.3;
+    margin-top: 0.1rem;
+  }
+
+  /* THINKING BOX */
+  .thinking-box {
+    background: linear-gradient(135deg, rgba(201,168,76,0.07) 0%, rgba(8,9,13,0) 60%);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin-top: 1rem;
+  }
+
+  .thinking-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+
+  .thinking-items {
+    list-style: none;
+  }
+
+  .thinking-items li {
+    font-size: 0.85rem;
+    color: var(--text2);
+    padding: 0.2rem 0;
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .thinking-items li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    opacity: 0.5;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+  }
+
+  /* LAYER COLORS */
+  .l1 { color: #e88060; } .l1-bg { background: rgba(232,128,96,0.08); }
+  .l2 { color: #e0c052; } .l2-bg { background: rgba(224,192,82,0.08); }
+  .l3 { color: #6ac090; } .l3-bg { background: rgba(106,192,144,0.08); }
+  .l4 { color: #5288c0; } .l4-bg { background: rgba(82,136,192,0.08); }
+  .l5 { color: #a070e0; } .l5-bg { background: rgba(160,112,224,0.08); }
+  .l6 { color: #50b8c8; } .l6-bg { background: rgba(80,184,200,0.08); }
+  .l7 { color: #e07890; } .l7-bg { background: rgba(224,120,144,0.08); }
+  .l8 { color: #c0a0ff; } .l8-bg { background: rgba(192,160,255,0.08); }
+
+  /* PROGRESS BARS */
+  .layer-progress {
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-top: 0.5rem;
+    overflow: hidden;
+  }
+
+  .layer-progress-fill {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  /* OVERALL PROGRESS */
+  .overall-progress {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    width: 180px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    z-index: 50;
+  }
+
+  .overall-progress .op-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--text3);
+    margin-bottom: 0.5rem;
+  }
+
+  .overall-progress .op-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--gold2);
+    line-height: 1;
+  }
+
+  .overall-progress .op-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    color: var(--text3);
+    margin-top: 0.2rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .op-bar {
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .op-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--gold), var(--gold2));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  /* HIGHLIGHT SEARCH */
+  .highlight { background: rgba(201,168,76,0.25); color: var(--gold2); border-radius: 2px; }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .sidebar { display: none; }
+    .main { margin-left: 0; padding: 2rem 1.5rem; }
+    .overall-progress { display: none; }
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .layer-section {
+    animation: fadeIn 0.5s ease both;
+  }
+
+  .layer-section:nth-child(1) { animation-delay: 0.05s; }
+  .layer-section:nth-child(2) { animation-delay: 0.1s; }
+  .layer-section:nth-child(3) { animation-delay: 0.15s; }
+  .layer-section:nth-child(4) { animation-delay: 0.2s; }
+  .layer-section:nth-child(5) { animation-delay: 0.25s; }
+  .layer-section:nth-child(6) { animation-delay: 0.3s; }
+  .layer-section:nth-child(7) { animation-delay: 0.35s; }
+  .layer-section:nth-child(8) { animation-delay: 0.4s; }
+
+  /* GLOW DIVIDER */
+  .glow-divider {
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border2), transparent);
+    margin: 2rem 0;
+  }
+
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.2rem 0.5rem;
+    border-radius: 3px;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+
+  .tag-yt { background: rgba(255,80,80,0.12); color: #ff6060; border: 1px solid rgba(255,80,80,0.2); }
+  .tag-key { background: rgba(201,168,76,0.12); color: var(--gold); border: 1px solid rgba(201,168,76,0.2); }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="header-brand">
+    <span class="logo">∑ Math Mastery</span>
+    <div class="divider"></div>
+    <span class="subtitle">From Zero to Frontier</span>
+  </div>
+  <div class="header-right">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input class="search-input" type="text" placeholder="Search topics..." id="searchInput" oninput="handleSearch(this.value)">
+    </div>
+    <div class="progress-badge" id="headerProgress">0 / 50 complete</div>
+  </div>
+</header>
+
+<!-- LAYOUT -->
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <nav class="sidebar" id="sidebar">
+    <div id="sidebarContent"></div>
+  </nav>
+
+  <!-- MAIN -->
+  <main class="main" id="mainContent">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-eyebrow">Complete Learning Roadmap</div>
+      <h1 class="hero-title">Mathematics<br><em>from first principles</em></h1>
+      <p class="hero-desc">Every concept. Every reason. Every connection. Build deep intuition and the ability to derive results yourself.</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <span class="stat-num">8</span>
+          <span class="stat-label">Layers</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">50</span>
+          <span class="stat-label">Major Topics</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">200+</span>
+          <span class="stat-label">Subtopics</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">300+</span>
+          <span class="stat-label">Resources</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="roadmapContent"></div>
+
+  </main>
+</div>
+
+<!-- OVERALL PROGRESS -->
+<div class="overall-progress">
+  <div class="op-title">Your Progress</div>
+  <div class="op-num" id="progressNum">0%</div>
+  <div class="op-sub" id="progressSub">0 of 50 topics</div>
+  <div class="op-bar"><div class="op-fill" id="progressFill" style="width:0%"></div></div>
+</div>
+
+<script>
+// ============================================================
+// DATA
+// ============================================================
+const roadmap = [
+  {
+    id: 'l1',
+    num: '01',
+    layer: 'Layer 1',
+    title: 'Arithmetic',
+    why: 'Before anything else, humans needed to count, measure, and compare. The first language of quantity.',
+    color: 'l1',
+    topics: [
+      {
+        id: 't1', num: '1', title: 'Numbers & Number Systems',
+        why: 'To represent "how many" or "how much" without needing physical objects present.',
+        subtopics: [
+          { num: '1.1', title: 'Natural Numbers', why: 'Built by one idea — successor. Every counting number is just the previous + 1. No largest exists.' },
+          { num: '1.2', title: 'Peano Axioms', why: 'Formal rules that define natural numbers precisely. Foundation of all arithmetic logic.' },
+          { num: '1.3', title: 'Integers & Negative Numbers', why: '3−5 has no natural number answer. Negatives are direction — debt, below zero, left on the number line.' },
+          { num: '1.4', title: 'Rational Numbers', why: '1÷3 has no integer answer. Fractions fill the gaps — a ratio p/q is a relationship between two integers.' },
+          { num: '1.5', title: 'Irrational Numbers', why: '√2 cannot be p/q — proved by contradiction. Geometry forces numbers arithmetic cannot reach.' },
+          { num: '1.6', title: 'Real Numbers & Completeness', why: 'Fill every hole in the rational line. The completeness axiom is what makes calculus possible.' },
+          { num: '1.7', title: 'Complex Numbers', why: 'x²=−1 has no real solution. Define i where i²=−1. Every polynomial gets roots. Used in physics, signals, quantum mechanics.' },
+        ],
+        thinking: [
+          'Is "3" a thing or a relationship?',
+          'Why did zero take thousands of years to accept?',
+          'Why are almost all real numbers irrational?',
+          'Why does multiplying two negatives give a positive?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — "How to Count Past Infinity"', url: 'https://www.youtube.com/watch?v=SrU9YDoXE88' },
+          { type: 'yt', icon: '▶', name: 'Numberphile — Number Systems & Infinity', url: 'https://www.youtube.com/c/numberphile' },
+          { type: 'yt', icon: '▶', name: 'Mathologer — √2 Irrationality Proof', url: 'https://www.youtube.com/c/Mathologer' },
+          { type: 'blog', icon: '✦', name: 'Better Explained — Imaginary Numbers', url: 'https://betterexplained.com/articles/a-visual-intuitive-guide-to-imaginary-numbers/' },
+          { type: 'blog', icon: '✦', name: 'Better Explained — Number Systems', url: 'https://betterexplained.com/' },
+          { type: 'course', icon: '◈', name: 'Khan Academy — Arithmetic', url: 'https://www.khanacademy.org/math/arithmetic' },
+        ]
+      },
+      {
+        id: 't2', num: '2', title: 'The Four Operations & Exponents',
+        why: 'Numbers are static. Operations transform and combine them — the verbs of arithmetic.',
+        subtopics: [
+          { num: '2.1', title: 'Addition & Its Properties', why: 'Commutativity and associativity are theorems, not axioms. Understanding why they hold prepares you for structures where they fail.' },
+          { num: '2.2', title: 'Subtraction as Inverse Addition', why: 'a−b = a+(−b). One operation, not two. This unification simplifies all of algebra.' },
+          { num: '2.3', title: 'Multiplication & Distributivity', why: 'Distributivity a(b+c) = ab+ac is the most important property in mathematics. Bridge between + and ×.' },
+          { num: '2.4', title: 'Division & Why ÷0 is Impossible', why: 'a÷0 = x means 0×x = a. But 0×anything = 0 ≠ a. No solution can exist — logically impossible, not just undefined.' },
+          { num: '2.5', title: 'Laws of Exponents', why: 'Each law is a consequence of the definition — aᵐ·aⁿ = aᵐ⁺ⁿ because adding repetitions. Never memorize without understanding.' },
+          { num: '2.6', title: 'Roots and Surds', why: 'Inverse of exponentiation. Simplifying radicals is recognizing structure.' },
+          { num: '2.7', title: 'Logarithms & Laws', why: 'Inverse of exponentiation. log(ab)=log(a)+log(b) means × becomes +. Transforms multiplicative problems to additive ones.' },
+        ],
+        thinking: [
+          'Why does 3×4 = 4×3? Prove it with a rectangle.',
+          'Derive the rule: negative × negative = positive, using distributivity.',
+          'Why must a⁰ = 1? (Don\'t just say "by definition.")',
+          'What property of e makes ln(eˣ) = x?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'Khan Academy — Operations & Arithmetic', url: 'https://www.khanacademy.org/math/arithmetic' },
+          { type: 'yt', icon: '▶', name: 'Eddie Woo — Why Laws of Exponents Work', url: 'https://www.youtube.com/c/eddiewoo' },
+          { type: 'yt', icon: '▶', name: 'Organic Chem Tutor — Exponents & Logs', url: 'https://www.youtube.com/c/TheOrganicChemistryTutor' },
+          { type: 'blog', icon: '✦', name: 'Better Explained — An Intuitive Guide to Logs', url: 'https://betterexplained.com/articles/using-logs-in-the-real-world/' },
+          { type: 'blog', icon: '✦', name: 'Math is Fun — Laws of Logarithms', url: 'https://www.mathsisfun.com/algebra/logarithms.html' },
+        ]
+      },
+      {
+        id: 't3', num: '3', title: 'Number Theory Foundations',
+        why: 'Primes are atoms of arithmetic. Every integer is uniquely built from them.',
+        subtopics: [
+          { num: '3.1', title: 'Divisibility & Division Algorithm', why: 'a = qb + r defines every division. Foundation of the Euclidean algorithm.' },
+          { num: '3.2', title: 'Prime Numbers & FTA', why: 'Fundamental Theorem of Arithmetic: every integer >1 has a UNIQUE prime factorization. Uniqueness is not obvious — it requires proof.' },
+          { num: '3.3', title: 'GCD, LCM & Euclidean Algorithm', why: 'GCD(a,b) = GCD(b, a mod b). 2300 years old. Most efficient algorithm for GCD — works without factoring.' },
+          { num: '3.4', title: 'Modular Arithmetic', why: 'Arithmetic on cycles. a ≡ b (mod n) means same remainder. Foundation of cryptography, hash functions.' },
+          { num: '3.5', title: 'Fermat\'s Little Theorem', why: 'If p is prime, aᵖ ≡ a (mod p). Core of RSA encryption — the security of the internet.' },
+          { num: '3.6', title: 'Number Bases & Place Value', why: 'Same number, different representations. Separates the number from its symbol — the deepest insight of notation.' },
+        ],
+        thinking: [
+          'Prove there are infinitely many primes (Euclid\'s proof by contradiction).',
+          'Why does GCD(a,b) = GCD(b, a mod b)? Understand the logic.',
+          'Why do modular inverses not always exist?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Primes & Visual Patterns', url: 'https://www.youtube.com/watch?v=EK32jo7i5LQ' },
+          { type: 'yt', icon: '▶', name: 'Numberphile — Goldbach, Primes, Number Theory', url: 'https://www.youtube.com/c/numberphile' },
+          { type: 'yt', icon: '▶', name: 'Art of Problem Solving — Number Theory', url: 'https://artofproblemsolving.com/videos' },
+          { type: 'blog', icon: '✦', name: 'Art of Problem Solving — Number Theory Intro', url: 'https://artofproblemsolving.com/wiki/index.php/Number_theory' },
+          { type: 'book', icon: '◉', name: 'Book: "Elementary Number Theory" by David Burton', url: '#' },
+        ]
+      },
+    ]
+  },
+
+  {
+    id: 'l2',
+    num: '02',
+    layer: 'Layer 2',
+    title: 'Algebra',
+    why: 'Arithmetic works with known numbers. Algebra introduces the unknown — and the language of all relationships.',
+    color: 'l2',
+    topics: [
+      {
+        id: 't4', num: '4', title: 'Algebraic Language & Expressions',
+        why: 'To express relationships generally, not just for specific numbers. The leap from specific to universal.',
+        subtopics: [
+          { num: '4.1', title: 'Variables: Unknown vs Placeholder', why: 'x+3=7 uses x as unknown (one value). "2x is always even" uses x as placeholder (all integers). Confusing these is the #1 algebra error.' },
+          { num: '4.2', title: 'Expressions, Terms, Degree', why: 'An expression is not a claim — just a quantity. Its value depends on the variable.' },
+          { num: '4.3', title: 'Equations as Balance Scales', why: 'An equation asserts equality. Every operation must be applied to both sides. Visual logical foundation.' },
+          { num: '4.4', title: 'Identities vs Conditional Equations', why: '(a+b)² = a²+2ab+b² is always true (identity). x+2=5 is true for one value. Fundamentally different.' },
+          { num: '4.5', title: 'Inequalities & Absolute Value', why: 'Multiplying by negative flips the sign because it reverses direction on the number line. Not a rule — geometric fact.' },
+        ],
+        thinking: [
+          'What does the equation x + 2 = x + 5 tell you?',
+          '|x − 3| < 2 — draw this on a number line. What does it mean geometrically?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'Khan Academy — Algebra I Complete', url: 'https://www.khanacademy.org/math/algebra' },
+          { type: 'yt', icon: '▶', name: 'Khan Academy — Algebra II', url: 'https://www.khanacademy.org/math/algebra2' },
+          { type: 'blog', icon: '✦', name: 'Paul\'s Online Math Notes — Algebra', url: 'https://tutorial.math.lamar.edu/Classes/Alg/Alg.aspx' },
+        ]
+      },
+      {
+        id: 't5', num: '5', title: 'Polynomials & Factoring',
+        why: 'Simplest class of functions — only addition and multiplication. Yet they approximate ANY smooth function (Taylor series).',
+        subtopics: [
+          { num: '5.1', title: 'Structure & Operations', why: 'Degree determines behavior. Leading coefficient determines direction. Every manipulation uses distributivity.' },
+          { num: '5.2', title: 'Special Products & Identities', why: 'a²−b² = (a+b)(a−b), perfect squares, sum/difference of cubes — patterns to recognize instantly.' },
+          { num: '5.3', title: 'Factoring Methods', why: 'Reverse of expansion. Reveals roots, simplifies expressions. Common factor → grouping → quadratic → special products.' },
+          { num: '5.4', title: 'Factor Theorem', why: '(x−r) is a factor ↔ r is a root. Connects factoring to solutions directly.' },
+          { num: '5.5', title: 'Binomial Theorem & Pascal\'s Triangle', why: '(a+b)ⁿ = Σ C(n,k) aⁿ⁻ᵏ bᵏ. Pascal\'s triangle is combinatorics in disguise.' },
+        ],
+        thinking: [
+          'Factor x⁴ − 1 completely. How many steps?',
+          'Why can\'t you factor a²+b² over the reals? What does this say?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'Professor Leonard — College Algebra Full Course', url: 'https://www.youtube.com/c/ProfessorLeonard' },
+          { type: 'yt', icon: '▶', name: 'BlackPenRedPen — Polynomial Techniques', url: 'https://www.youtube.com/c/blackpenredpen' },
+          { type: 'blog', icon: '✦', name: 'Art of Problem Solving — Polynomials', url: 'https://artofproblemsolving.com/wiki/index.php/Polynomial' },
+        ]
+      },
+      {
+        id: 't6', num: '6', title: 'Equations: Linear, Quadratic, Higher',
+        why: 'Equations are the questions of algebra. Solving is finding which values make them true.',
+        subtopics: [
+          { num: '6.1', title: 'Linear Equations & Systems', why: 'Geometric: each equation = line. Three cases: unique solution (intersection), no solution (parallel), infinite solutions (same line).' },
+          { num: '6.2', title: 'Completing the Square', why: 'Geometric method. Transforms any quadratic into (x−h)² = k form. Reveals the vertex.' },
+          { num: '6.3', title: 'Quadratic Formula (Derived)', why: 'Complete the square on ax²+bx+c=0. Get x = (−b±√(b²−4ac))/2a. Derive it — never just memorize.' },
+          { num: '6.4', title: 'Discriminant & Its Meaning', why: 'Δ>0: two real roots. Δ=0: one root. Δ<0: complex pair. One number encodes all geometry.' },
+          { num: '6.5', title: 'Vieta\'s Formulas', why: 'Sum of roots = −b/a, product = c/a. Know the roots\' relationships without finding them.' },
+          { num: '6.6', title: 'Fundamental Theorem of Algebra', why: 'Every degree-n polynomial has exactly n roots in ℂ. Complex numbers complete algebra.' },
+        ],
+        thinking: [
+          'Derive the quadratic formula from scratch — no notes.',
+          'Why do extraneous solutions appear when squaring both sides of an equation?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Quadratic Formula Visual', url: 'https://www.youtube.com/watch?v=9GrHXnVazqk' },
+          { type: 'yt', icon: '▶', name: 'Professor Leonard — Solving Equations Series', url: 'https://www.youtube.com/c/ProfessorLeonard' },
+          { type: 'yt', icon: '▶', name: 'Mathologer — Quadratic & Cubic Formulas', url: 'https://www.youtube.com/c/Mathologer' },
+          { type: 'blog', icon: '✦', name: 'Paul\'s Online Notes — Solving Equations', url: 'https://tutorial.math.lamar.edu/Classes/Alg/SolveMultiStepEqns.aspx' },
+        ]
+      },
+      {
+        id: 't7', num: '7', title: 'Functions — The Central Object',
+        why: 'The central object of all mathematics. A rule assigning exactly one output to each input.',
+        subtopics: [
+          { num: '7.1', title: 'Definition, Domain, Range', why: '"Exactly one output" is the crucial constraint. Same formula with different domains = different functions.' },
+          { num: '7.2', title: 'Types of Functions', why: 'Constant, linear, quadratic, polynomial, rational, absolute value, piecewise, step — each models a different pattern.' },
+          { num: '7.3', title: 'Composition f∘g', why: 'Output of g feeds into f. Order matters: f∘g ≠ g∘f in general. Foundation of chain rule in calculus.' },
+          { num: '7.4', title: 'Inverse Functions', why: 'Only injective functions have inverses. Graph of f⁻¹ is reflection of f across y=x.' },
+          { num: '7.5', title: 'Transformations of Graphs', why: 'Vertical shift, horizontal shift (counterintuitive!), stretch, compression, reflection — one principle, infinite cases.' },
+          { num: '7.6', title: 'Even and Odd Functions', why: 'Symmetry. Integral of odd function over symmetric interval = 0. Saves enormous calculation in calculus.' },
+        ],
+        thinking: [
+          'Is every relation a function? Is every function a relation?',
+          'Why does f(x+c) shift LEFT when c>0? The sign feels backward.',
+          'Find two functions f,g where f∘g = g∘f. What makes this work?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Functions & Transformations', url: 'https://www.youtube.com/c/3blue1brown' },
+          { type: 'yt', icon: '▶', name: 'Khan Academy — Functions', url: 'https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:functions' },
+          { type: 'yt', icon: '▶', name: 'Desmos — Interactive Function Visualization', url: 'https://www.desmos.com/calculator' },
+          { type: 'blog', icon: '✦', name: 'Better Explained — Function Intuition', url: 'https://betterexplained.com/' },
+          { type: 'blog', icon: '✦', name: 'Wolfram MathWorld — Functions', url: 'https://mathworld.wolfram.com/Function.html' },
+        ]
+      },
+      {
+        id: 't8', num: '8', title: 'Exponential & Logarithmic Functions',
+        why: 'Model all multiplicative processes — growth, decay, compound interest, information.',
+        subtopics: [
+          { num: '8.1', title: 'Exponential Growth & Decay', why: 'Each step multiplies by a constant ratio. Faster than any polynomial — eventually dominates everything.' },
+          { num: '8.2', title: 'The Number e', why: 'e = lim(1+1/n)ⁿ. The unique base where rate of growth equals the current amount. Nature\'s base.' },
+          { num: '8.3', title: 'Solving Exponential Equations', why: 'Take log of both sides — brings the exponent down.' },
+          { num: '8.4', title: 'Logarithmic Scale', why: 'Equal log steps = equal multiplicative jumps. Richter, decibels, pH, information entropy — all logarithmic.' },
+        ],
+        thinking: [
+          'Why does compound interest approach Peʳᵗ as compounding frequency → ∞?',
+          'If f(x) = 2ˣ and g(x) = log₂(x), what is f(g(8))? Why?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — e and the Natural Log', url: 'https://www.youtube.com/watch?v=m2MIpDrF7Es' },
+          { type: 'yt', icon: '▶', name: 'Khan Academy — Exponential & Log Functions', url: 'https://www.khanacademy.org/math/algebra2/x2ec2f6f830c9fb89:logs' },
+          { type: 'blog', icon: '✦', name: 'Better Explained — e (Euler\'s Number)', url: 'https://betterexplained.com/articles/an-intuitive-guide-to-exponential-functions-e/' },
+        ]
+      },
+      {
+        id: 't9', num: '9', title: 'Sequences & Series',
+        why: 'Discrete processes that change step by step. Bridge between arithmetic and calculus.',
+        subtopics: [
+          { num: '9.1', title: 'Arithmetic & Geometric Sequences', why: 'Constant addition (linear) vs constant multiplication (exponential). The two fundamental discrete patterns.' },
+          { num: '9.2', title: 'Arithmetic & Geometric Series', why: 'Gauss\'s pairing trick for arithmetic series. Multiply-and-subtract for geometric series — elegant structural derivations.' },
+          { num: '9.3', title: 'Infinite Geometric Series', why: '1+½+¼+... = 2 exactly. Infinitely many positive terms summing to finite. First experience of infinite processes.' },
+          { num: '9.4', title: 'Sigma Notation', why: 'Compact notation for sums. Σ is the discrete analog of the integral ∫.' },
+        ],
+        thinking: [
+          'Derive the sum formula for geometric series — don\'t look it up.',
+          'Does 0.999... equal 1? Prove it using geometric series.',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'Khan Academy — Sequences & Series', url: 'https://www.khanacademy.org/math/algebra/x2f8bb11595b61c86:sequences' },
+          { type: 'yt', icon: '▶', name: 'Mathologer — Infinite Series Paradoxes', url: 'https://www.youtube.com/c/Mathologer' },
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Geometric Series Visual', url: 'https://www.youtube.com/c/3blue1brown' },
+        ]
+      },
+    ]
+  },
+
+  {
+    id: 'l3',
+    num: '03',
+    layer: 'Layer 3',
+    title: 'Logic & Proof',
+    why: 'Arithmetic finds patterns. Logic tells you how to know they\'re ALWAYS true. The language of mathematical certainty.',
+    color: 'l3',
+    topics: [
+      {
+        id: 't10', num: '10', title: 'Propositional Logic',
+        why: 'Before proving things, you need a language for "true" and "false" with no ambiguity.',
+        subtopics: [
+          { num: '10.1', title: 'Propositions & Truth Values', why: 'Statements that are definitely true or false. "x>3" is a predicate — not a proposition until x is specified.' },
+          { num: '10.2', title: 'Connectives: AND, OR, NOT, →, ↔', why: 'Build complex statements. IMPLIES (→) is the most subtle: false only when hypothesis true and conclusion false.' },
+          { num: '10.3', title: 'Truth Tables', why: 'Mechanically determine truth for all combinations. Reveals tautologies and contradictions.' },
+          { num: '10.4', title: 'Contrapositive vs Converse', why: 'A→B is equivalent to ¬B→¬A (contrapositive). NOT equivalent to B→A (converse). Confusing these is a common logical error.' },
+          { num: '10.5', title: 'De Morgan\'s Laws', why: '¬(A∧B) = ¬A∨¬B. How negation distributes through AND/OR. Mirrors set theory.' },
+        ],
+        thinking: [
+          '"If it rains, the ground is wet." Is the converse true? Should it be?',
+          'What does "A → B" claim when A is false? Is this meaningful?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'MIT 6.042J — Mathematics for CS (Logic)', url: 'https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/' },
+          { type: 'yt', icon: '▶', name: 'Trefor Bazett — Discrete Math: Logic', url: 'https://www.youtube.com/c/DrTreforBazett' },
+          { type: 'book', icon: '◉', name: 'Book: "How to Prove It" by D. Velleman', url: '#' },
+          { type: 'blog', icon: '✦', name: 'Brilliant.org — Logic & Proofs', url: 'https://brilliant.org/courses/logic/' },
+        ]
+      },
+      {
+        id: 't11', num: '11', title: 'Predicate Logic & Quantifiers',
+        why: 'Propositional logic can\'t express "all," "some," "none." Quantifiers are essential.',
+        subtopics: [
+          { num: '11.1', title: 'Universal Quantifier ∀', why: 'Claim about every element. To prove: must work for a GENERAL arbitrary x, not specific examples.' },
+          { num: '11.2', title: 'Existential Quantifier ∃', why: 'To prove: find ONE example. To disprove: show none exist.' },
+          { num: '11.3', title: 'Negating Quantifiers', why: '¬(∀x P(x)) = ∃x ¬P(x). One counterexample destroys a universal claim. This is why mathematics is falsifiable.' },
+          { num: '11.4', title: 'Nested Quantifiers', why: '∀x∃y P(x,y) ≠ ∃y∀x P(x,y). Order of quantifiers completely changes meaning. Critical for analysis.' },
+        ],
+        thinking: [
+          'Negate: "Every student passed at least one exam."',
+          'Express "there is a largest prime" using quantifiers. Then write its negation.',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'Trefor Bazett — Quantifiers & Predicates', url: 'https://www.youtube.com/c/DrTreforBazett' },
+          { type: 'yt', icon: '▶', name: 'MIT OpenCourseWare — Logic for Math', url: 'https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/' },
+          { type: 'book', icon: '◉', name: 'Book: "Book of Proof" by Richard Hammack (free PDF)', url: 'https://www.people.vcu.edu/~rhammack/BookOfProof/' },
+        ]
+      },
+      {
+        id: 't12', num: '12', title: 'Methods of Proof',
+        why: 'These are the tools for establishing mathematical truth. Not tricks — logical structures that guarantee certainty.',
+        subtopics: [
+          { num: '12.1', title: 'Direct Proof', why: 'Assume hypotheses. Apply logic step by step. Reach conclusion. Every step cited.' },
+          { num: '12.2', title: 'Proof by Contradiction', why: 'Assume ¬Conclusion. Derive impossibility. Therefore conclusion holds. First major use: √2 is irrational.' },
+          { num: '12.3', title: 'Proof by Contrapositive', why: 'Prove ¬Q→¬P instead of P→Q. Logically identical. Often easier because hypothesis is stronger.' },
+          { num: '12.4', title: 'Proof by Induction', why: 'Base case + inductive step. The only tool for proving something holds for ALL natural numbers.' },
+          { num: '12.5', title: 'Why Induction is NOT Circular', why: 'You assume P(k) to prove P(k+1). You are NOT assuming what you want to prove. Common confusion — think it through carefully.' },
+          { num: '12.6', title: 'Strong Induction', why: 'Assume P(1),...,P(k) all true. Prove P(k+1). More powerful when needed.' },
+          { num: '12.7', title: 'Disproof by Counterexample', why: 'To disprove ∀x P(x): find ONE x where P(x) is false. One exception destroys a universal theorem.' },
+        ],
+        thinking: [
+          'Prove: the sum of first n odd numbers = n². Three ways: direct, induction, geometry.',
+          'Prove that √3 is irrational.',
+          'Where does the induction principle break? (Find a famous false proof.)',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'Trefor Bazett — All Proof Methods with Examples', url: 'https://www.youtube.com/c/DrTreforBazett' },
+          { type: 'yt', icon: '▶', name: 'Michael Penn — Proof Techniques', url: 'https://www.youtube.com/c/MichaelPennMath' },
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — What is Mathematical Proof?', url: 'https://www.youtube.com/c/3blue1brown' },
+          { type: 'book', icon: '◉', name: 'Book: "How to Prove It" — Velleman (essential)', url: '#' },
+          { type: 'book', icon: '◉', name: 'Book: "Book of Proof" — Hammack (free PDF)', url: 'https://www.people.vcu.edu/~rhammack/BookOfProof/' },
+          { type: 'course', icon: '◈', name: 'MIT OCW 18.100 — Real Analysis (Logic heavy)', url: 'https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/' },
+        ]
+      },
+      {
+        id: 't13', num: '13', title: 'Set Theory & Cardinality',
+        why: 'The language of collections. All of mathematics can be expressed in terms of sets.',
+        subtopics: [
+          { num: '13.1', title: 'Sets, Elements, Operations', why: 'Union mirrors OR. Intersection mirrors AND. Complement mirrors NOT. Logic and sets are the same structure.' },
+          { num: '13.2', title: 'Functions (Rigorous)', why: 'A function is formally a set of ordered pairs. Injective, surjective, bijective — precise definitions.' },
+          { num: '13.3', title: 'Bijection & Cardinality', why: 'Two sets have the same size iff there exists a bijection. Works for infinite sets — this is revolutionary.' },
+          { num: '13.4', title: 'Countable vs Uncountable Infinity', why: 'Integers are countable. Rationals are countable. Reals are uncountable — strictly larger infinity.' },
+          { num: '13.5', title: 'Cantor\'s Diagonal Argument', why: 'Assume a list of all reals. Construct a real differing from every entry. No list can be complete. Most elegant proof in mathematics.' },
+          { num: '13.6', title: 'Gödel\'s Incompleteness Theorems (Overview)', why: 'Any consistent formal system powerful enough for arithmetic contains true statements it cannot prove. Mathematics has inherent limits.' },
+        ],
+        thinking: [
+          'Show that the even integers have the same "size" as all integers.',
+          'Why can\'t you list all real numbers between 0 and 1?',
+          'What does it mean for something to be "true but unprovable"?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Cantor\'s Infinity', url: 'https://www.youtube.com/watch?v=OxGsU8oIWjY' },
+          { type: 'yt', icon: '▶', name: 'Numberphile — Gödel\'s Incompleteness Theorem', url: 'https://www.youtube.com/watch?v=O4ndIDcDSGc' },
+          { type: 'yt', icon: '▶', name: 'Mathologer — Cantor\'s Diagonal Argument', url: 'https://www.youtube.com/c/Mathologer' },
+          { type: 'yt', icon: '▶', name: 'Veritasium — Math\'s Fundamental Flaw', url: 'https://www.youtube.com/watch?v=HeQX2HjkcNo' },
+          { type: 'book', icon: '◉', name: 'Book: "Naive Set Theory" — Paul Halmos', url: '#' },
+        ]
+      },
+    ]
+  },
+
+  {
+    id: 'l4',
+    num: '04',
+    layer: 'Layer 4',
+    title: 'Linear Algebra',
+    why: 'One unknown → algebra. Many unknowns simultaneously → linear algebra. Also the mathematics of space and transformation.',
+    color: 'l4',
+    topics: [
+      {
+        id: 't14', num: '14', title: 'Vectors & Vector Operations',
+        why: 'Quantities with both magnitude AND direction. The basic objects of multi-dimensional space.',
+        subtopics: [
+          { num: '14.1', title: 'Vectors: Geometric & Algebraic Views', why: 'Arrow in space (direction + magnitude) and ordered tuple (components). Both views needed.' },
+          { num: '14.2', title: 'Addition & Scalar Multiplication', why: 'The two operations defining vector structure. Everything in linear algebra builds from these.' },
+          { num: '14.3', title: 'Linear Combinations', why: 'c₁v₁ + c₂v₂ + ... + cₖvₖ — the fundamental operation. All of linear algebra is about linear combinations.' },
+        ],
+        thinking: [
+          'Can two 3D vectors span all of 3D space? What determines the span?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Essence of Linear Algebra (ALL)', url: 'https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab' },
+          { type: 'yt', icon: '▶', name: 'MIT 18.06 — Gilbert Strang Linear Algebra', url: 'https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/' },
+          { type: 'yt', icon: '▶', name: 'Trefor Bazett — Linear Algebra Full Course', url: 'https://www.youtube.com/c/DrTreforBazett' },
+          { type: 'blog', icon: '✦', name: 'Better Explained — Linear Algebra Guide', url: 'https://betterexplained.com/articles/linear-algebra-guide/' },
+        ]
+      },
+      {
+        id: 't15', num: '15', title: 'Vector Spaces & Subspaces',
+        why: 'Abstract the idea of vectors. Any set satisfying the 8 axioms gets all of linear algebra for free.',
+        subtopics: [
+          { num: '15.1', title: 'Vector Space Axioms', why: '8 axioms define what a vector space IS. Polynomials, functions, matrices all qualify — one theory covers all.' },
+          { num: '15.2', title: 'Subspaces', why: 'Closed under addition and scalar multiplication. Line through origin = subspace. Line not through origin ≠ subspace.' },
+          { num: '15.3', title: 'Span, Linear Independence', why: 'Span: all vectors reachable. Independence: no redundancy — none is a combination of others.' },
+          { num: '15.4', title: 'Basis & Dimension', why: 'Minimal spanning set. Every vector has a UNIQUE representation in a basis. Dimension = number of independent directions.' },
+        ],
+        thinking: [
+          'Is {(1,0), (0,1), (1,1)} a basis for ℝ²? Why not?',
+          'What is the dimension of the set of all 2×2 symmetric matrices?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Linear Independence & Span', url: 'https://www.youtube.com/watch?v=k7RM-ot2NWY' },
+          { type: 'yt', icon: '▶', name: 'MIT 18.06 — Strang: Null Space & Column Space', url: 'https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/' },
+          { type: 'book', icon: '◉', name: 'Book: "Linear Algebra Done Right" — Sheldon Axler', url: '#' },
+        ]
+      },
+      {
+        id: 't16', num: '16', title: 'Matrices & Linear Systems',
+        why: 'Concrete representation of linear transformations. Solve n equations in n unknowns systematically.',
+        subtopics: [
+          { num: '16.1', title: 'Matrix Structure & Types', why: 'Identity, diagonal, symmetric, triangular, orthogonal — each type has special structure and properties.' },
+          { num: '16.2', title: 'Matrix Multiplication', why: 'Represents composition of transformations. Defined specifically to encode composition. This is WHY it\'s defined the way it is.' },
+          { num: '16.3', title: 'Why AB ≠ BA', why: 'Composition of transformations is not commutative. Rotate then reflect ≠ reflect then rotate. Algebra reflects geometry.' },
+          { num: '16.4', title: 'Gaussian Elimination & RREF', why: 'Row operations preserve solution sets. Systematic path to solving any linear system.' },
+          { num: '16.5', title: 'Rank & Nullity', why: 'rank + nullity = n (columns). A conservation law: what\'s lost + what\'s kept = total.' },
+        ],
+        thinking: [
+          'Why must rank(A) + nullity(A) = n? Give a geometric explanation.',
+          'When does Ax = b have no solution, one solution, infinitely many? Geometrically?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Matrices as Linear Transformations', url: 'https://www.youtube.com/watch?v=kYB8IZa5AuE' },
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Matrix Multiplication as Composition', url: 'https://www.youtube.com/watch?v=XkY2DOUCWMU' },
+          { type: 'yt', icon: '▶', name: 'MIT 18.06 — Strang: Elimination & Row Reduction', url: 'https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/' },
+        ]
+      },
+      {
+        id: 't17', num: '17', title: 'Determinants',
+        why: 'A single number encoding invertibility and how a transformation scales volume.',
+        subtopics: [
+          { num: '17.1', title: 'Geometric Meaning', why: 'det(A) = how much A scales areas (2D) or volumes (3D). Sign = orientation. Zero = collapse = not invertible.' },
+          { num: '17.2', title: 'Computation & Properties', why: 'det(AB) = det(A)·det(B). det(Aᵀ) = det(A). Row swap flips sign. These follow from geometric meaning.' },
+          { num: '17.3', title: 'Invertibility Condition', why: 'det(A) ≠ 0 ↔ A is invertible. The one number that answers this question.' },
+        ],
+        thinking: [
+          'Why does det(AB) = det(A)·det(B)? Think geometrically about volume scaling.',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Determinant Geometric Meaning', url: 'https://www.youtube.com/watch?v=Ip3X9LOh2dk' },
+          { type: 'yt', icon: '▶', name: 'Mathologer — The Secret of the Determinant', url: 'https://www.youtube.com/c/Mathologer' },
+        ]
+      },
+      {
+        id: 't18', num: '18', title: 'Eigenvalues & Eigenvectors',
+        why: 'The "skeleton" of a transformation — directions that only get scaled, never rotated.',
+        subtopics: [
+          { num: '18.1', title: 'Definition: Av = λv', why: 'v is unchanged in direction. λ is how much it\'s scaled. These are the "spine directions" of the transformation.' },
+          { num: '18.2', title: 'Characteristic Polynomial', why: 'det(A−λI) = 0. λ is eigenvalue ↔ (A−λI) is singular ↔ determinant is zero.' },
+          { num: '18.3', title: 'Diagonalization', why: 'In the right basis, A becomes diagonal. A = PDP⁻¹. Makes powers and exponentials trivial.' },
+          { num: '18.4', title: 'Applications', why: 'PCA in data science, PageRank (dominant eigenvector), stability of ODEs, quantum mechanical observables.' },
+        ],
+        thinking: [
+          'What does it mean geometrically when an eigenvalue is negative?',
+          'Can a matrix have eigenvalues but no eigenvectors? (Over ℝ vs ℂ?)',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Eigenvectors & Eigenvalues', url: 'https://www.youtube.com/watch?v=PFDu9oVAE-g' },
+          { type: 'yt', icon: '▶', name: 'MIT 18.06 — Strang: Eigenvalue Complete', url: 'https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/' },
+          { type: 'yt', icon: '▶', name: 'StatQuest — PCA Step by Step', url: 'https://www.youtube.com/c/joshstarmer' },
+        ]
+      },
+      {
+        id: 't19', num: '19', title: 'Inner Products & Orthogonality',
+        why: 'Angles and distances in vector spaces. When do two vectors "not interact"?',
+        subtopics: [
+          { num: '19.1', title: 'Dot Product & Geometric Formula', why: 'u·v = |u||v|cosθ. Zero dot product = orthogonal. Measures overlap between vectors.' },
+          { num: '19.2', title: 'Norms & Unit Vectors', why: '||v|| = √(v·v). Pythagorean theorem in n dimensions.' },
+          { num: '19.3', title: 'Orthogonality & Orthonormal Bases', why: 'Orthogonal vectors are independent in the strongest sense. Coordinates computed by simple dot products.' },
+          { num: '19.4', title: 'Gram-Schmidt Process', why: 'Convert any basis to orthonormal. Iteratively remove overlap with previous vectors.' },
+          { num: '19.5', title: 'Projections & Least Squares', why: 'Best approximation onto a subspace. Foundation of linear regression: project b onto column space of A.' },
+        ],
+        thinking: [
+          'Why is the projection formula proj_v(u) = (u·v/||v||²)v and not just u·v?',
+          'How does the Gram-Schmidt process connect to the QR decomposition?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Dot Products & Duality', url: 'https://www.youtube.com/watch?v=LyGKycYT2v0' },
+          { type: 'yt', icon: '▶', name: 'MIT 18.06 — Strang: Orthogonality & Projections', url: 'https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/' },
+          { type: 'book', icon: '◉', name: 'Book: "Linear Algebra Done Right" — Axler', url: '#' },
+        ]
+      },
+    ]
+  },
+
+  {
+    id: 'l5',
+    num: '05',
+    layer: 'Layer 5',
+    title: 'Calculus',
+    why: 'Everything before is static or discrete. Calculus handles continuous change, motion, accumulation. The language of physics.',
+    color: 'l5',
+    topics: [
+      {
+        id: 't20', num: '20', title: 'Limits & Continuity',
+        why: 'The foundation. Calculus is built entirely on the concept of approaching without reaching.',
+        subtopics: [
+          { num: '20.1', title: 'Intuition: Approaching Without Reaching', why: 'f(x) → L as x → a means behavior NEAR a, not AT a. The function\'s value at a is irrelevant.' },
+          { num: '20.2', title: 'Formal ε-δ Definition', why: 'For every ε > 0, there exists δ > 0 such that 0 < |x−a| < δ ⟹ |f(x)−L| < ε. Eliminates all loopholes.' },
+          { num: '20.3', title: 'Limit Laws & Techniques', why: 'Direct substitution, factoring, conjugate, Squeeze Theorem. Each resolves a different type of indeterminate form.' },
+          { num: '20.4', title: 'One-Sided Limits', why: 'Limit exists ↔ both one-sided limits exist and are equal.' },
+          { num: '20.5', title: 'Continuity & IVT', why: 'f is continuous at a if limit equals function value. IVT: continuous functions cannot teleport over values.' },
+        ],
+        thinking: [
+          'Why can\'t we just substitute x=a to find lim f(x) always?',
+          'Give an example where f(a) exists, the limit exists, but f is not continuous at a.',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Essence of Calculus Ch.1', url: 'https://www.youtube.com/watch?v=WUvTyaaNkzM' },
+          { type: 'yt', icon: '▶', name: 'Professor Leonard — Limits Complete Series', url: 'https://www.youtube.com/c/ProfessorLeonard' },
+          { type: 'yt', icon: '▶', name: 'MIT 18.01 — Limits Formal Definition', url: 'https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/' },
+          { type: 'blog', icon: '✦', name: 'Paul\'s Online Notes — Limits', url: 'https://tutorial.math.lamar.edu/Classes/CalcI/limitsIntro.aspx' },
+          { type: 'blog', icon: '✦', name: 'Better Explained — Calculus Introduction', url: 'https://betterexplained.com/articles/calculus-building-intuition-for-the-derivative/' },
+        ]
+      },
+      {
+        id: 't21', num: '21', title: 'Derivatives',
+        why: 'Instantaneous rate of change. Slope of a curve at a single point.',
+        subtopics: [
+          { num: '21.1', title: 'Definition from First Principles', why: 'f\'(a) = lim_{h→0} [f(a+h)−f(a)]/h. Average rate over shrinking interval. The limit IS the slope.' },
+          { num: '21.2', title: 'Tangent Line as Linear Approximation', why: 'f(x) ≈ f(a)+f\'(a)(x−a) near a. Derivative = coefficient in the best linear approximation.' },
+          { num: '21.3', title: 'Differentiation Rules (Derived)', why: 'Power, Sum, Product, Quotient, Chain — each DERIVED from definition, not invented.' },
+          { num: '21.4', title: 'Chain Rule (Most Important)', why: '(f∘g)\'(x) = f\'(g(x))·g\'(x). The most used rule. Foundation of backpropagation in neural networks.' },
+          { num: '21.5', title: 'Implicit Differentiation', why: 'When y is not isolated. Differentiate both sides with respect to x, applying chain rule to y.' },
+          { num: '21.6', title: 'Derivatives of Special Functions', why: 'eˣ, ln(x), sin(x), cos(x), inverse trig — all derived from definitions.' },
+        ],
+        thinking: [
+          'Derive the product rule from the limit definition. Why can\'t (fg)\' = f\'g\'?',
+          'Differentiate x^x. What techniques are needed? Why?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Derivatives Visually', url: 'https://www.youtube.com/watch?v=9vKqVkMQHKk' },
+          { type: 'yt', icon: '▶', name: 'Professor Leonard — Calc I Complete', url: 'https://www.youtube.com/c/ProfessorLeonard' },
+          { type: 'yt', icon: '▶', name: 'MIT 18.01 — Single Variable Calculus', url: 'https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/' },
+          { type: 'blog', icon: '✦', name: 'Paul\'s Online Notes — Differentiation', url: 'https://tutorial.math.lamar.edu/Classes/CalcI/DerivativeIntro.aspx' },
+          { type: 'yt', icon: '▶', name: 'BlackPenRedPen — Derivatives Masterclass', url: 'https://www.youtube.com/c/blackpenredpen' },
+        ]
+      },
+      {
+        id: 't22', num: '22', title: 'Applications of Derivatives',
+        why: 'Derivatives reveal the full behavior of functions — where they increase, decrease, max, min, flex.',
+        subtopics: [
+          { num: '22.1', title: 'Mean Value Theorem', why: 'At some point, instantaneous rate = average rate. Corollary: f\'=0 everywhere → f is constant.' },
+          { num: '22.2', title: 'Optimization: Critical Points', why: 'At max or min, tangent is horizontal (f\'=0). First and second derivative tests distinguish them.' },
+          { num: '22.3', title: 'Curve Sketching', why: 'From f, f\', f\'\' reconstruct the shape without plotting. Increasing/decreasing, concavity, inflection, asymptotes.' },
+          { num: '22.4', title: 'L\'Hôpital\'s Rule', why: 'For 0/0 or ∞/∞: lim f/g = lim f\'/g\'. Derivatives help evaluate what substitution cannot.' },
+          { num: '22.5', title: 'Related Rates', why: 'Two quantities change with time. Differentiate their relating equation to find rate relationship.' },
+        ],
+        thinking: [
+          'Can a function have f\'(x) = 0 everywhere on an interval and not be constant?',
+          'Use the MVT to prove: if |f\'(x)| ≤ M, then |f(b)−f(a)| ≤ M|b−a|.',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'Professor Leonard — Optimization & Applications', url: 'https://www.youtube.com/c/ProfessorLeonard' },
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Mean Value Theorem Visual', url: 'https://www.youtube.com/c/3blue1brown' },
+          { type: 'blog', icon: '✦', name: 'Paul\'s Online Notes — Applications', url: 'https://tutorial.math.lamar.edu/Classes/CalcI/DerivativeApps.aspx' },
+        ]
+      },
+      {
+        id: 't23', num: '23', title: 'Integrals & Fundamental Theorem',
+        why: 'Accumulation. Area under curve. The reverse of differentiation.',
+        subtopics: [
+          { num: '23.1', title: 'Riemann Sums', why: 'Approximate area by rectangles. Take limit as widths → 0. Infinite rectangles of zero width.' },
+          { num: '23.2', title: 'FTC Part 1: d/dx[∫ₐˣ f] = f(x)', why: 'Differentiating an integral gives back the integrand. Integration and differentiation are inverses.' },
+          { num: '23.3', title: 'FTC Part 2: ∫ₐᵇ f = F(b)−F(a)', why: 'To compute integral: find antiderivative, evaluate at endpoints. This makes calculus computationally feasible.' },
+          { num: '23.4', title: 'Why FTC is Profound', why: 'Area (geometric) and antiderivative (algebraic) are the same thing. Nobody expected this connection.' },
+        ],
+        thinking: [
+          'Compute ∫₀¹ x² dx from the Riemann sum definition — no FTC.',
+          'Why is the "+C" in indefinite integrals necessary? What does it mean geometrically?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Integrals Visually', url: 'https://www.youtube.com/watch?v=rfG8ce4nNh0' },
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — FTC Connection', url: 'https://www.youtube.com/watch?v=FnJqaIESC2s' },
+          { type: 'yt', icon: '▶', name: 'Professor Leonard — Integration Complete', url: 'https://www.youtube.com/c/ProfessorLeonard' },
+          { type: 'blog', icon: '✦', name: 'Better Explained — Calculus FTC', url: 'https://betterexplained.com/articles/the-fundamental-theorem-of-calculus/' },
+        ]
+      },
+      {
+        id: 't24', num: '24', title: 'Integration Techniques',
+        why: 'FTC requires antiderivatives. Finding them needs creativity — no mechanical algorithm exists.',
+        subtopics: [
+          { num: '24.1', title: 'Substitution (u-sub)', why: 'Reverse chain rule. Recognize f(g(x))·g\'(x) pattern. Let u = g(x).' },
+          { num: '24.2', title: 'Integration by Parts', why: '∫u dv = uv − ∫v du. Reverse product rule. LIATE rule for choosing u.' },
+          { num: '24.3', title: 'Trig Substitution', why: 'For √(a²−x²), √(a²+x²), √(x²−a²). Substitute x = a·sinθ, a·tanθ, a·secθ.' },
+          { num: '24.4', title: 'Partial Fractions', why: 'For rational functions. Decompose into simpler fractions with known antiderivatives.' },
+          { num: '24.5', title: 'Improper Integrals', why: '∫₁^∞ 1/x diverges. ∫₁^∞ 1/x² converges. Rate of decay determines the answer. Replace with limit.' },
+        ],
+        thinking: [
+          'Why does ∫ 1/x dx = ln|x| + C? Derive from scratch.',
+          'Find a function with no elementary antiderivative. What does this tell you?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'BlackPenRedPen — Integration Techniques All', url: 'https://www.youtube.com/c/blackpenredpen' },
+          { type: 'yt', icon: '▶', name: 'Professor Leonard — Calc II Integration', url: 'https://www.youtube.com/c/ProfessorLeonard' },
+          { type: 'blog', icon: '✦', name: 'Paul\'s Online Notes — Integration Techniques', url: 'https://tutorial.math.lamar.edu/Classes/CalcII/IntegrationByParts.aspx' },
+        ]
+      },
+      {
+        id: 't25', num: '25', title: 'Sequences, Series & Taylor Series',
+        why: 'Represent any smooth function as infinite polynomial. Enable computation via arithmetic.',
+        subtopics: [
+          { num: '25.1', title: 'Series Convergence Tests', why: 'Divergence, Ratio, Root, Integral, Comparison, Alternating Series tests — each for a different structure.' },
+          { num: '25.2', title: 'Power Series & Radius of Convergence', why: 'Σcₙ(x−a)ⁿ converges inside radius R. Found by ratio test.' },
+          { num: '25.3', title: 'Taylor Series Derivation', why: 'f(x) = Σ f⁽ⁿ⁾(a)/n! (x−a)ⁿ. Coefficients forced by requiring nth derivative of series = f⁽ⁿ⁾(a).' },
+          { num: '25.4', title: 'Euler\'s Formula Derived', why: 'Substitute ix in eˣ series. Separate real/imaginary. Get e^(ix) = cos x + i sin x. Then e^(iπ) + 1 = 0.' },
+        ],
+        thinking: [
+          'Derive the Taylor series for sin(x) from scratch.',
+          'Use Taylor series to evaluate lim(x→0) (sin x)/x without L\'Hôpital\'s rule.',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Taylor Series Visually', url: 'https://www.youtube.com/watch?v=3d6DsjIBzJ4' },
+          { type: 'yt', icon: '▶', name: 'Professor Leonard — Series Calc II Full', url: 'https://www.youtube.com/c/ProfessorLeonard' },
+          { type: 'yt', icon: '▶', name: 'Mathologer — Euler\'s Formula Deep Dive', url: 'https://www.youtube.com/c/Mathologer' },
+          { type: 'blog', icon: '✦', name: 'Better Explained — Taylor Series Intuition', url: 'https://betterexplained.com/articles/taylor-series/' },
+        ]
+      },
+      {
+        id: 't26', num: '26', title: 'Multivariable Calculus',
+        why: 'Real functions have multiple inputs. Calculus extends to any number of dimensions.',
+        subtopics: [
+          { num: '26.1', title: 'Partial Derivatives', why: 'Rate of change in one direction while holding others constant. Apply ordinary derivative rules.' },
+          { num: '26.2', title: 'Gradient ∇f', why: 'Vector of all partial derivatives. Points in direction of steepest ascent. Gradient descent trains neural networks.' },
+          { num: '26.3', title: 'Multivariable Optimization', why: 'Critical points where ∇f=0. Hessian matrix (second partials) classifies them: min, max, or saddle.' },
+          { num: '26.4', title: 'Lagrange Multipliers', why: 'Optimization with constraints. At constrained extreme, ∇f = λ∇g — gradients are parallel.' },
+          { num: '26.5', title: 'Multiple Integrals & Change of Variables', why: 'Integrate over 2D/3D regions. Jacobian captures volume distortion when changing coordinate systems.' },
+          { num: '26.6', title: 'Green\'s, Stokes\', Divergence Theorems', why: 'All are instances of one theorem: integral over a boundary = integral of derivative over interior.' },
+        ],
+        thinking: [
+          'What does the gradient of a function of two variables point toward geometrically?',
+          'Why does Lagrange\'s condition ∇f = λ∇g work? Draw it.',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Gradient & Multivariable Chain Rule', url: 'https://www.youtube.com/c/3blue1brown' },
+          { type: 'yt', icon: '▶', name: 'MIT 18.02 — Multivariable Calculus (Auroux)', url: 'https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/' },
+          { type: 'yt', icon: '▶', name: 'Professor Leonard — Calc III Complete', url: 'https://www.youtube.com/c/ProfessorLeonard' },
+          { type: 'blog', icon: '✦', name: 'Paul\'s Online Notes — Calc III', url: 'https://tutorial.math.lamar.edu/Classes/CalcIII/CalcIII.aspx' },
+        ]
+      },
+      {
+        id: 't27', num: '27', title: 'Differential Equations',
+        why: 'Nature writes its laws as differential equations. F=ma, heat flow, population growth — all are ODEs.',
+        subtopics: [
+          { num: '27.1', title: 'First Order ODEs', why: 'Separable, linear, exact, Bernoulli. Solution is a FUNCTION, not a number.' },
+          { num: '27.2', title: 'Second Order Linear ODEs', why: 'Characteristic equation roots determine behavior: exponential, resonance, or oscillation.' },
+          { num: '27.3', title: 'Systems of ODEs', why: 'Solved using eigenvalues of coefficient matrix. Connects back to linear algebra.' },
+          { num: '27.4', title: 'Laplace Transform', why: 'Converts differentiation to multiplication by s. Transforms ODE to algebraic equation. Solve, invert.' },
+        ],
+        thinking: [
+          'Why does y\'= ky have solution y = Ce^(kt)? Derive from separation of variables.',
+          'Interpret eigenvalues of an ODE system: what do positive, negative, complex eigenvalues mean?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Differential Equations Overview', url: 'https://www.youtube.com/watch?v=p_di4Zn4wz4' },
+          { type: 'yt', icon: '▶', name: 'Professor Leonard — Differential Equations Full', url: 'https://www.youtube.com/c/ProfessorLeonard' },
+          { type: 'yt', icon: '▶', name: 'MIT 18.03 — ODE (Mattuck/Miller)', url: 'https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/' },
+          { type: 'blog', icon: '✦', name: 'Paul\'s Online Notes — Differential Equations', url: 'https://tutorial.math.lamar.edu/Classes/DE/DE.aspx' },
+        ]
+      },
+    ]
+  },
+
+  {
+    id: 'l6',
+    num: '06',
+    layer: 'Layer 6',
+    title: 'Probability',
+    why: 'Calculus describes certainty. Probability describes uncertainty. The language of science under incomplete information.',
+    color: 'l6',
+    topics: [
+      {
+        id: 't28', num: '28', title: 'Probability Foundations',
+        why: 'Precisely define the universe of outcomes before assigning any probabilities.',
+        subtopics: [
+          { num: '28.1', title: 'Sample Spaces & Events (Set Theory)', why: 'Events are subsets of Ω. Union = OR, intersection = AND, complement = NOT. Probability and set theory are unified.' },
+          { num: '28.2', title: 'Kolmogorov\'s Axioms', why: 'Three axioms sufficient for all of probability theory. Any system violating them leads to contradictions (Dutch books).' },
+          { num: '28.3', title: 'Derived Probability Rules', why: 'Complement, addition, monotonicity — all follow logically from three axioms. No additional assumptions needed.' },
+        ],
+        thinking: [
+          'Why must the three Kolmogorov axioms hold for probability to be rational?',
+          'Can P(A) > P(B) even when A ⊂ B? Why not?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Probability Intuition', url: 'https://www.youtube.com/c/3blue1brown' },
+          { type: 'yt', icon: '▶', name: 'MIT 6.041 — Probability Course (Complete)', url: 'https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/' },
+          { type: 'yt', icon: '▶', name: 'Khan Academy — Probability', url: 'https://www.khanacademy.org/math/statistics-probability/probability-library' },
+          { type: 'book', icon: '◉', name: 'Book: "Introduction to Probability" — Blitzstein & Hwang (free PDF)', url: 'https://projects.iq.harvard.edu/stat110/home' },
+        ]
+      },
+      {
+        id: 't29', num: '29', title: 'Conditional Probability & Bayes',
+        why: 'How does knowing something change what you believe? The mathematics of updating with evidence.',
+        subtopics: [
+          { num: '29.1', title: 'Conditional Probability P(A|B)', why: 'Restrict universe to B. What fraction is A? P(A|B) = P(A∩B)/P(B). Zoom-in and renormalize.' },
+          { num: '29.2', title: 'Law of Total Probability', why: 'P(A) = Σ P(A|Bᵢ)·P(Bᵢ). Average over all scenarios weighted by probability.' },
+          { num: '29.3', title: 'Bayes\' Theorem Derivation', why: 'P(H|E) = P(E|H)·P(H)/P(E). Prior × Likelihood = Posterior. Derived in two lines from definition.' },
+          { num: '29.4', title: 'Base Rate Fallacy', why: '99% accurate test + 0.1% disease prevalence = only ~9% chance of disease given positive. Most shocking result in statistics.' },
+          { num: '29.5', title: 'Independence', why: 'P(A∩B) = P(A)·P(B). Knowing B tells you nothing about A. Independence ≠ mutual exclusivity.' },
+        ],
+        thinking: [
+          'Work through the Monty Hall problem using Bayes\' theorem.',
+          'A test is 95% sensitive and 99% specific. Disease prevalence is 1 in 10,000. Positive result: P(disease)?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Bayes Theorem Visually', url: 'https://www.youtube.com/watch?v=HZGCoVF3YvM' },
+          { type: 'yt', icon: '▶', name: 'Veritasium — Bayes Theorem (Monty Hall etc.)', url: 'https://www.youtube.com/c/veritasium' },
+          { type: 'yt', icon: '▶', name: 'StatQuest — Bayes Theorem Clearly', url: 'https://www.youtube.com/c/joshstarmer' },
+          { type: 'blog', icon: '✦', name: 'Better Explained — Bayes Theorem', url: 'https://betterexplained.com/articles/an-intuitive-and-short-explanation-of-bayes-theorem/' },
+          { type: 'yt', icon: '▶', name: 'Harvard Stat 110 — Conditional Probability', url: 'https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo' },
+        ]
+      },
+      {
+        id: 't30', num: '30', title: 'Random Variables & Distributions',
+        why: 'Map outcomes to numbers. Bring the power of arithmetic to random experiments.',
+        subtopics: [
+          { num: '30.1', title: 'Random Variables: Discrete & Continuous', why: 'A function Ω → ℝ. Not random itself — inherits randomness from the random input.' },
+          { num: '30.2', title: 'PMF, PDF, CDF', why: 'PMF for discrete, PDF for continuous. CDF = antiderivative of PDF (Fundamental Theorem of Calculus in probability).' },
+          { num: '30.3', title: 'Discrete Distributions', why: 'Bernoulli, Binomial, Geometric, Poisson — each models a specific real-world random process.' },
+          { num: '30.4', title: 'Continuous Distributions', why: 'Uniform, Exponential, Normal — each has a distinctive shape and real-world interpretation.' },
+          { num: '30.5', title: 'Normal Distribution', why: 'Bell curve. Characterized entirely by mean and variance. Universal attractor for sums (CLT). Most important distribution.' },
+        ],
+        thinking: [
+          'Why is the PDF not a probability, but its integral over an interval is?',
+          'Poisson(λ) is the limit of Binomial(n,p) as n→∞, np=λ. Derive this.',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'StatQuest — Normal Distribution Explained', url: 'https://www.youtube.com/c/joshstarmer' },
+          { type: 'yt', icon: '▶', name: 'Harvard Stat 110 — Random Variables', url: 'https://www.youtube.com/playlist?list=PL2SOU6wwxB0uwwH80KTQ6ht66KWxbzTIo' },
+          { type: 'yt', icon: '▶', name: 'Khan Academy — Distributions', url: 'https://www.khanacademy.org/math/statistics-probability/random-variables-stats-library' },
+        ]
+      },
+      {
+        id: 't31', num: '31', title: 'Expected Value, Variance & Limit Theorems',
+        why: 'The "average" behavior and spread of random variables. The laws that make statistics possible.',
+        subtopics: [
+          { num: '31.1', title: 'Expected Value & Linearity', why: 'E[X+Y] = E[X]+E[Y] ALWAYS — even for dependent variables. Most powerful tool for computing expectations.' },
+          { num: '31.2', title: 'Variance, Std Dev, Covariance', why: 'Var(X) = E[X²]−(E[X])². Var(X+Y) = Var(X)+Var(Y)+2Cov(X,Y). Covariance measures co-movement.' },
+          { num: '31.3', title: 'Law of Large Numbers', why: 'Sample mean converges to population mean as n→∞. Mathematical foundation of empirical science.' },
+          { num: '31.4', title: 'Central Limit Theorem', why: 'Sum of many independent variables → Normal distribution. Regardless of original distribution. The universal attractor.' },
+          { num: '31.5', title: 'Why CLT Justifies Statistics', why: 'Sample means are approximately normal for large n from ANY population. This is why t-tests work universally.' },
+        ],
+        thinking: [
+          'Prove E[X+Y] = E[X]+E[Y] from the definition. Does independence matter?',
+          'Why doesn\'t CLT apply to heavy-tailed distributions like Cauchy? What\'s missing?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Central Limit Theorem Visual', url: 'https://www.youtube.com/watch?v=zeJD6dqJ5lo' },
+          { type: 'yt', icon: '▶', name: 'StatQuest — Expected Value & Variance', url: 'https://www.youtube.com/c/joshstarmer' },
+          { type: 'yt', icon: '▶', name: 'MIT 6.041 — LLN & CLT Proofs', url: 'https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/' },
+        ]
+      },
+    ]
+  },
+
+  {
+    id: 'l7',
+    num: '07',
+    layer: 'Layer 7',
+    title: 'Statistics',
+    why: 'Probability says "given the model, what data?" Statistics inverts this: "given the data, what model?" The foundation of science.',
+    color: 'l7',
+    topics: [
+      {
+        id: 't32', num: '32', title: 'Descriptive Statistics',
+        why: 'Summarize data honestly before drawing any conclusions.',
+        subtopics: [
+          { num: '32.1', title: 'Measures of Center', why: 'Mean minimizes squared deviations. Median minimizes absolute deviations. Robust vs. sensitive to outliers.' },
+          { num: '32.2', title: 'Measures of Spread', why: 'Variance, std dev, IQR. Each captures spread differently. IQR is robust; std dev is not.' },
+          { num: '32.3', title: 'Anscombe\'s Quartet Warning', why: 'Four datasets with identical summary statistics but completely different distributions. Always visualize data first.' },
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'StatQuest — Descriptive Statistics', url: 'https://www.youtube.com/c/joshstarmer' },
+          { type: 'yt', icon: '▶', name: 'Khan Academy — Statistics & Probability', url: 'https://www.khanacademy.org/math/statistics-probability' },
+          { type: 'blog', icon: '✦', name: 'Seeing Theory — Visual Statistics (Interactive)', url: 'https://seeing-theory.brown.edu/' },
+        ]
+      },
+      {
+        id: 't33', num: '33', title: 'Statistical Inference & Estimation',
+        why: 'Use a sample to learn about the population. All inference carries uncertainty.',
+        subtopics: [
+          { num: '33.1', title: 'Sampling Distributions', why: 'The distribution of a statistic across all possible samples. The bridge from sample to population.' },
+          { num: '33.2', title: 'Point Estimation: Bias, Variance, MLE', why: 'Biased estimator is systematically wrong. MLE: find parameter that makes observed data most probable.' },
+          { num: '33.3', title: 'Confidence Intervals', why: 'Procedure that produces intervals containing the truth 95% of the time. NOT the probability the truth is in THIS interval.' },
+          { num: '33.4', title: 'Why CI Interpretation Matters', why: 'The parameter is fixed, not random. This interval either contains it or doesn\'t. The 95% is about the procedure.' },
+        ],
+        thinking: [
+          'A 95% CI is [2.1, 4.7]. Is there a 95% probability μ is in this interval? Explain carefully.',
+          'How does doubling the sample size affect the width of a 95% CI?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'StatQuest — Confidence Intervals Clearly Explained', url: 'https://www.youtube.com/watch?v=TqOeMYtOc1w' },
+          { type: 'yt', icon: '▶', name: 'StatQuest — Maximum Likelihood', url: 'https://www.youtube.com/watch?v=XepXtl9YKwc' },
+          { type: 'blog', icon: '✦', name: 'Seeing Theory — Statistical Inference', url: 'https://seeing-theory.brown.edu/frequentist-inference/index.html' },
+        ]
+      },
+      {
+        id: 't34', num: '34', title: 'Hypothesis Testing',
+        why: 'Formal procedure for deciding between competing claims. The language of science.',
+        subtopics: [
+          { num: '34.1', title: 'Null & Alternative Hypotheses', why: 'H₀ is the "boring" default. We try to reject it in favor of H₁.' },
+          { num: '34.2', title: 'p-value: What It Is and Is NOT', why: 'p = P(data at least this extreme | H₀ true). NOT P(H₀ true | data). NOT probability due to chance. Distinction is critical.' },
+          { num: '34.3', title: 'Type I & Type II Errors', why: 'False positive vs false negative. Lowering α reduces Type I but raises Type II. Tradeoff, not a bug.' },
+          { num: '34.4', title: 'Power of a Test', why: 'Probability of correctly detecting a real effect. Increases with sample size and effect size.' },
+          { num: '34.5', title: 'Common Tests: z, t, chi-square, ANOVA', why: 'Each designed for a specific data structure. Multiple t-tests inflate Type I error — use ANOVA.' },
+        ],
+        thinking: [
+          'p = 0.04 with n = 10,000. Is this scientifically important?',
+          'Design a study with 90% power to detect an effect of size 0.3. What sample size do you need?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'StatQuest — Hypothesis Testing Complete Series', url: 'https://www.youtube.com/watch?v=0oc49DyA3hU' },
+          { type: 'yt', icon: '▶', name: 'StatQuest — p-value: What It Really Means', url: 'https://www.youtube.com/watch?v=vemZtEM63GY' },
+          { type: 'yt', icon: '▶', name: 'Veritasium — Problem with Science (p-values)', url: 'https://www.youtube.com/watch?v=42QuXLucH3Q' },
+          { type: 'blog', icon: '✦', name: 'ASA Statement on p-values (essential reading)', url: 'https://www.amstat.org/asa/files/pdfs/p-valuestatement.pdf' },
+        ]
+      },
+      {
+        id: 't35', num: '35', title: 'Regression Analysis',
+        why: 'Model relationships between variables. Predict one from another.',
+        subtopics: [
+          { num: '35.1', title: 'Simple Linear Regression & Least Squares', why: 'Minimize Σ(yᵢ−ŷᵢ)². Geometrically: project y onto column space of design matrix. Regression is geometry.' },
+          { num: '35.2', title: 'R² & Residual Analysis', why: 'R² = fraction of variance explained. Patterns in residuals → model is missing something important.' },
+          { num: '35.3', title: 'Multiple Regression: Matrix Form', why: 'β = (XᵀX)⁻¹Xᵀy. Linear algebra and statistics completely unified.' },
+          { num: '35.4', title: 'Logistic Regression', why: 'Binary outcomes. P(Y=1|X) via sigmoid function. Log-odds are linear.' },
+          { num: '35.5', title: 'Correlation ≠ Causation', why: 'Correlation is symmetric. Causation is not. Confounders can create or destroy apparent correlations.' },
+        ],
+        thinking: [
+          'Derive the OLS formula β = (XᵀX)⁻¹Xᵀy from calculus.',
+          'Simpson\'s Paradox: give a real-world example where aggregation reverses a trend.',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'StatQuest — Linear Regression Complete', url: 'https://www.youtube.com/watch?v=7ArmBVF2dCs' },
+          { type: 'yt', icon: '▶', name: 'StatQuest — Logistic Regression Step by Step', url: 'https://www.youtube.com/watch?v=yIYKR4sgzI8' },
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Regression as Projection', url: 'https://www.youtube.com/c/3blue1brown' },
+          { type: 'blog', icon: '✦', name: 'Seeing Theory — Regression', url: 'https://seeing-theory.brown.edu/regression-analysis/index.html' },
+        ]
+      },
+      {
+        id: 't36', num: '36', title: 'Bayesian Statistics',
+        why: 'Parameters are uncertain. Use probability to quantify uncertainty. Update beliefs with data.',
+        subtopics: [
+          { num: '36.1', title: 'Prior, Likelihood, Posterior', why: 'Posterior ∝ Likelihood × Prior. Full updated belief — not a point estimate, but a distribution.' },
+          { num: '36.2', title: 'Conjugate Priors', why: 'Choose prior so posterior is same family. Makes updating analytically tractable. Beta-Binomial example.' },
+          { num: '36.3', title: 'Bayesian vs Frequentist', why: 'Frequentist: parameters are fixed. Bayesian: parameters are uncertain. Both valid, different questions answered.' },
+          { num: '36.4', title: 'MCMC: When Posteriors Have No Closed Form', why: 'Markov Chain Monte Carlo — simulate samples from the posterior numerically.' },
+        ],
+        thinking: [
+          'You flip a coin 10 times and get 7 heads. What is your posterior belief about P(heads)?',
+          'Why does the prior matter less as sample size increases?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Bayes Theorem Deep Dive', url: 'https://www.youtube.com/watch?v=HZGCoVF3YvM' },
+          { type: 'yt', icon: '▶', name: 'StatQuest — Bayesian Statistics Intro', url: 'https://www.youtube.com/c/joshstarmer' },
+          { type: 'yt', icon: '▶', name: 'Rasmus Bååth — Bayesian Statistics from Scratch', url: 'https://www.youtube.com/watch?v=3OJEae7Qb_o' },
+          { type: 'book', icon: '◉', name: 'Book: "Doing Bayesian Data Analysis" — Kruschke', url: '#' },
+          { type: 'blog', icon: '✦', name: 'Probabilistic Programming & Bayesian Methods (online book)', url: 'https://camdavidsonpilon.github.io/Probabilistic-Programming-and-Bayesian-Methods-for-Hackers/' },
+        ]
+      },
+    ]
+  },
+
+  {
+    id: 'l8',
+    num: '08',
+    layer: 'Layer 8',
+    title: 'Advanced Mathematics',
+    why: 'The previous layers USE mathematics. This layer STUDIES mathematics itself. Structure, foundations, unification, limits.',
+    color: 'l8',
+    topics: [
+      {
+        id: 't37', num: '37', title: 'Real Analysis',
+        why: 'Make calculus rigorous. What ARE real numbers? What EXACTLY is a limit? Prove everything from axioms.',
+        subtopics: [
+          { num: '37.1', title: 'Axioms of Real Numbers & Completeness', why: 'Completeness (every bounded set has supremum) is the ONE property separating ℝ from ℚ. It makes calculus work.' },
+          { num: '37.2', title: 'Sequences: ε-N Convergence', why: 'Formal rigorous definition. Cauchy sequences ↔ convergent in ℝ.' },
+          { num: '37.3', title: 'Topology of ℝ: Open/Closed/Compact Sets', why: 'Heine-Borel theorem. Compactness forces uniform continuity and extreme values.' },
+          { num: '37.4', title: 'Riemann Integration Rigorously', why: 'Darboux sums. f is Riemann integrable ↔ set of discontinuities has measure zero.' },
+          { num: '37.5', title: 'Uniform vs Pointwise Convergence', why: 'Uniform convergence preserves continuity, integrability, differentiability. Pointwise does not.' },
+        ],
+        thinking: [
+          'Why does the completeness axiom fail for ℚ? Give a specific Cauchy sequence of rationals that doesn\'t converge in ℚ.',
+          'Construct a function that is continuous everywhere but differentiable nowhere (Weierstrass function).',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'Francis Su — Real Analysis Lectures (Harvey Mudd)', url: 'https://www.youtube.com/playlist?list=PL0E754696F72137EC' },
+          { type: 'yt', icon: '▶', name: 'MIT 18.100 — Real Analysis (Complete)', url: 'https://ocw.mit.edu/courses/18-100a-real-analysis-fall-2020/' },
+          { type: 'yt', icon: '▶', name: 'Michael Penn — Real Analysis Series', url: 'https://www.youtube.com/c/MichaelPennMath' },
+          { type: 'book', icon: '◉', name: 'Book: "Principles of Mathematical Analysis" — Rudin (Baby Rudin)', url: '#' },
+          { type: 'book', icon: '◉', name: 'Book: "Understanding Analysis" — Abbott (gentler)', url: '#' },
+        ]
+      },
+      {
+        id: 't38', num: '38', title: 'Abstract Algebra',
+        why: 'What do arithmetic, symmetry, and transformations have in common? The answer is abstract algebraic structures.',
+        subtopics: [
+          { num: '38.1', title: 'Group Theory', why: 'The mathematics of symmetry. 4 axioms. (ℤ,+), symmetries of a triangle, invertible matrices all satisfy them.' },
+          { num: '38.2', title: 'Lagrange\'s Theorem', why: 'Order of subgroup divides order of group. Deep structural constraint on all finite groups.' },
+          { num: '38.3', title: 'Homomorphisms & Isomorphisms', why: 'Structure-preserving maps. Isomorphic groups are the same group in different notation.' },
+          { num: '38.4', title: 'Ring Theory & Ideals', why: 'Two operations. Integers are the prototype. Ideals generalize even/odd distinction.' },
+          { num: '38.5', title: 'Field Theory & Galois Theory', why: 'Which polynomial equations are solvable by radicals? Answer is group theory — the symmetries of the roots.' },
+          { num: '38.6', title: 'Noether\'s Theorem Connection', why: 'Every symmetry of physical law corresponds to a conserved quantity. Abstract algebra describes physical reality.' },
+        ],
+        thinking: [
+          'Show that the set of even integers forms a subgroup of (ℤ,+).',
+          'Why is there no formula like the quadratic formula for degree 5 polynomials?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'Benedict Gross — Abstract Algebra (Harvard, complete)', url: 'https://www.youtube.com/playlist?list=PLelIK3uylPMGqaB4RvFwurmigg5JQ8rnI' },
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Group Theory & Symmetry', url: 'https://www.youtube.com/watch?v=mvmuCPvRoWQ' },
+          { type: 'yt', icon: '▶', name: 'Michael Penn — Abstract Algebra Series', url: 'https://www.youtube.com/c/MichaelPennMath' },
+          { type: 'book', icon: '◉', name: 'Book: "Abstract Algebra" — Dummit & Foote', url: '#' },
+          { type: 'book', icon: '◉', name: 'Book: "Algebra" — Michael Artin (visual, accessible)', url: '#' },
+        ]
+      },
+      {
+        id: 't39', num: '39', title: 'Topology',
+        why: 'Which properties of shapes survive stretching and bending? The most abstract form of geometry.',
+        subtopics: [
+          { num: '39.1', title: 'Topological Spaces via Open Sets', why: 'Define "nearness" without coordinates. All analysis concepts (continuity, convergence) flow from open sets.' },
+          { num: '39.2', title: 'Continuity, Homeomorphisms', why: 'f continuous ↔ preimage of open set is open. Most general definition.' },
+          { num: '39.3', title: 'Compactness & Connectedness', why: 'Compact: every open cover has finite subcover. Connected: cannot split into two open pieces.' },
+          { num: '39.4', title: 'Fundamental Group π₁', why: 'Algebraic invariant capturing holes. Loops that contract: trivial. Loops around holes: nontrivial.' },
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'Tadashi Tokieda — Topology & Geometry Lectures', url: 'https://www.youtube.com/watch?v=SXHHvoaSctc' },
+          { type: 'yt', icon: '▶', name: 'MIT OCW — Topology (18.901)', url: 'https://ocw.mit.edu/courses/18-901-introduction-to-topology-fall-2004/' },
+          { type: 'book', icon: '◉', name: 'Book: "Topology" — James Munkres (standard reference)', url: '#' },
+          { type: 'book', icon: '◉', name: 'Book: "Topology Without Tears" (free PDF)', url: 'http://www.topologywithouttears.net/' },
+        ]
+      },
+      {
+        id: 't40', num: '40', title: 'Complex Analysis',
+        why: 'Calculus over ℂ. Differentiability is vastly more restrictive — and produces vastly richer theory.',
+        subtopics: [
+          { num: '40.1', title: 'Holomorphic Functions & C-R Equations', why: 'Complex differentiability requires limit from ALL directions in ℂ. Much stronger than real differentiability.' },
+          { num: '40.2', title: 'Cauchy\'s Integral Theorem', why: '∮ f dz = 0 around any closed curve if f is holomorphic inside. No real analog exists.' },
+          { num: '40.3', title: 'Residue Theorem', why: '∮ f dz = 2πi·Σ(residues inside). Computes complex integrals — and solves difficult real integrals.' },
+          { num: '40.4', title: 'Riemann Zeta Function', why: 'ζ(s) = Σ1/nˢ. Analytic continuation to ℂ. Riemann Hypothesis about its zeros — most famous open problem.' },
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Complex Analysis Visual Tour', url: 'https://www.youtube.com/watch?v=NtoIXhUgqSk' },
+          { type: 'yt', icon: '▶', name: 'MIT OCW — Complex Analysis (18.04)', url: 'https://ocw.mit.edu/courses/18-04-complex-variables-with-applications-spring-2018/' },
+          { type: 'yt', icon: '▶', name: 'Michael Penn — Complex Analysis Series', url: 'https://www.youtube.com/c/MichaelPennMath' },
+          { type: 'book', icon: '◉', name: 'Book: "Complex Analysis" — Ahlfors', url: '#' },
+          { type: 'book', icon: '◉', name: 'Book: "Visual Complex Analysis" — Needham (beautiful)', url: '#' },
+        ]
+      },
+      {
+        id: 't41', num: '41', title: 'Functional Analysis',
+        why: 'Linear algebra in infinite dimensions. Where calculus and linear algebra meet.',
+        subtopics: [
+          { num: '41.1', title: 'Banach Spaces (Complete Normed Spaces)', why: 'Cauchy sequences converge. Needed for fixed-point theorems and convergence of algorithms.' },
+          { num: '41.2', title: 'Hilbert Spaces & Fourier Series', why: 'Complete inner product spaces. Sinusoids form orthonormal basis of L²[−π,π]. Where quantum mechanics lives.' },
+          { num: '41.3', title: 'Linear Operators & Spectral Theory', why: 'Bounded operators, operator norm, compact operators. Eigenvalue theory generalized to infinite dimensions.' },
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'MIT OCW — Functional Analysis (18.102)', url: 'https://ocw.mit.edu/courses/18-102-introduction-to-functional-analysis-spring-2021/' },
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Fourier Transform Series', url: 'https://www.youtube.com/watch?v=spUNpyF58BY' },
+          { type: 'book', icon: '◉', name: 'Book: "Introductory Functional Analysis" — Kreyszig', url: '#' },
+        ]
+      },
+      {
+        id: 't42', num: '42', title: 'Number Theory (Deep)',
+        why: 'Integers are simple. Their structure is unfathomably deep. Primes hide patterns humanity has chased for millennia.',
+        subtopics: [
+          { num: '42.1', title: 'Modular Arithmetic: Deep Structure', why: 'ℤ/nℤ forms a ring. If n is prime, it forms a field. Structure determines what equations can be solved.' },
+          { num: '42.2', title: 'Quadratic Reciprocity', why: 'Gauss\'s "golden theorem." When is a a square mod p? Beautiful pattern connecting different primes.' },
+          { num: '42.3', title: 'Elliptic Curves', why: 'y² = x³+ax+b. Used in Wiles\'s proof of Fermat\'s Last Theorem and modern cryptography.' },
+          { num: '42.4', title: 'Riemann Hypothesis Statement', why: 'Non-trivial zeros of ζ(s) have real part 1/2. Controls distribution of primes. Most important open problem.' },
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'Numberphile — Riemann Hypothesis', url: 'https://www.youtube.com/watch?v=d6c6uIyieoo' },
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Zeta Function & Analytic Continuation', url: 'https://www.youtube.com/watch?v=sD0NjbwqlYw' },
+          { type: 'yt', icon: '▶', name: 'Mathologer — Fermat\'s Last Theorem', url: 'https://www.youtube.com/c/Mathologer' },
+          { type: 'book', icon: '◉', name: 'Book: "A Classical Introduction to Number Theory" — Ireland & Rosen', url: '#' },
+        ]
+      },
+      {
+        id: 't43', num: '43', title: 'Information Theory',
+        why: 'What IS information, mathematically? Shannon entropy gives a complete, rigorous answer.',
+        subtopics: [
+          { num: '43.1', title: 'Shannon Entropy H(X) = −Σ P log P', why: 'Unique formula satisfying continuity, symmetry, additivity axioms. Not arbitrary — uniquely forced.' },
+          { num: '43.2', title: 'Mutual Information & KL-Divergence', why: 'I(X;Y) = how much Y reduces uncertainty about X. KL-Divergence = cost of wrong assumption.' },
+          { num: '43.3', title: 'Shannon\'s Channel Capacity', why: 'Maximum reliable transmission rate. Below C: can always transmit reliably. Above C: impossible.' },
+          { num: '43.4', title: 'Connections: Thermodynamics, ML, Bayesian', why: 'Boltzmann entropy, cross-entropy loss, KL regularization — all are the same information-theoretic object.' },
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Information Entropy Visual', url: 'https://www.youtube.com/watch?v=v68zYyaEmEA' },
+          { type: 'yt', icon: '▶', name: 'Reducible — Information Theory Series', url: 'https://www.youtube.com/c/Reducible' },
+          { type: 'book', icon: '◉', name: 'Book: "Elements of Information Theory" — Cover & Thomas', url: '#' },
+          { type: 'blog', icon: '✦', name: 'Visual Information Theory — Chris Olah', url: 'https://colah.github.io/posts/2015-09-Visual-Information/' },
+        ]
+      },
+      {
+        id: 't44', num: '44', title: 'Computability & Complexity',
+        why: 'What can be computed at all? What can be computed efficiently? Mathematics has fundamental limits.',
+        subtopics: [
+          { num: '44.1', title: 'Turing Machines & Church-Turing Thesis', why: 'Formal definition of "algorithm." Every computation is a Turing machine.' },
+          { num: '44.2', title: 'Halting Problem (Undecidable)', why: 'Proved by diagonalization — same technique as Cantor. Computation and logic share the same limits.' },
+          { num: '44.3', title: 'P vs NP Problem', why: 'If P=NP: finding is as easy as checking. Cryptography collapses. Most believe P≠NP. Unproved. #1 open problem in CS.' },
+          { num: '44.4', title: 'NP-Completeness', why: 'Hardest problems in NP. If any one is in P, all of NP is in P. 3-SAT, TSP, vertex cover — all NP-complete.' },
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'Reducible — P vs NP Problem Explained', url: 'https://www.youtube.com/watch?v=EHp4FPyajKQ' },
+          { type: 'yt', icon: '▶', name: 'MIT 6.006 — Algorithms & Complexity', url: 'https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/' },
+          { type: 'yt', icon: '▶', name: 'Scott Aaronson — Complexity & Computability Lectures', url: 'https://www.youtube.com/watch?v=msp2y_Y5MLE' },
+          { type: 'book', icon: '◉', name: 'Book: "Introduction to the Theory of Computation" — Sipser', url: '#' },
+        ]
+      },
+      {
+        id: 't45', num: '45', title: 'Category Theory',
+        why: 'The mathematics OF mathematics. Structures and the maps between them. The unification of all mathematics.',
+        subtopics: [
+          { num: '45.1', title: 'Categories, Objects, Morphisms', why: 'Minimal structure for "maps preserving structure." Sets with functions, groups with homomorphisms, spaces with continuous maps — all categories.' },
+          { num: '45.2', title: 'Functors & Natural Transformations', why: 'Maps between categories. Natural transformations are the "right" way to compare two constructions.' },
+          { num: '45.3', title: 'Universal Properties', why: 'Define objects by what they do, not what they are. Products, coproducts defined categorically — work in any category.' },
+          { num: '45.4', title: 'Adjoint Functors', why: 'Hom(F(A),B) ≅ Hom(A,G(B)). "The most important concept in mathematics." Quantifiers in logic are adjoints.' },
+          { num: '45.5', title: 'Curry-Howard Correspondence', why: 'Proofs = programs. Propositions = types. Logic, computation, and mathematics are one unified thing.' },
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'Bartosz Milewski — Category Theory for Programmers', url: 'https://www.youtube.com/playlist?list=PLbgaMIhjbmEnaH_LTkxLI7FMa2HsnawM_' },
+          { type: 'yt', icon: '▶', name: 'Applied Category Theory (MIT 18.S097)', url: 'https://www.youtube.com/playlist?list=PLhgq-BqyZ7i5lOqOqqRiS0U5SwTmPpHQ5' },
+          { type: 'book', icon: '◉', name: 'Book: "Category Theory for Programmers" — Milewski (free)', url: 'https://github.com/hmemcpy/milewski-ctfp-pdf' },
+          { type: 'book', icon: '◉', name: 'Book: "Categories for the Working Mathematician" — Mac Lane', url: '#' },
+        ]
+      },
+
+      // Additional topics to reach 50
+      {
+        id: 't46', num: '46', title: 'Graph Theory & Combinatorics',
+        why: 'The mathematics of networks, connections, and counting. Foundation of computer science.',
+        subtopics: [
+          { num: '46.1', title: 'Graphs: Vertices, Edges, Paths', why: 'A graph is a set of objects with connections. Abstracts any network — roads, internet, social connections.' },
+          { num: '46.2', title: 'Trees & Spanning Trees', why: 'Connected acyclic graphs. The minimum structure to connect n nodes. Algorithms build on them.' },
+          { num: '46.3', title: 'Eulerian & Hamiltonian Paths', why: 'Eulerian: traverse every EDGE once. Hamiltonian: visit every VERTEX once. Completely different difficulties.' },
+          { num: '46.4', title: 'Permutations & Combinations', why: 'Fundamental counting. n! arrangements. C(n,k) = n!/k!(n-k)! selections. Foundation of probability.' },
+          { num: '46.5', title: 'Pigeonhole Principle', why: 'n+1 pigeons into n holes → some hole has 2. Simple but proves surprisingly deep results.' },
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Graph Theory & Networks', url: 'https://www.youtube.com/c/3blue1brown' },
+          { type: 'yt', icon: '▶', name: 'Numberphile — Graph Theory Problems', url: 'https://www.youtube.com/c/numberphile' },
+          { type: 'book', icon: '◉', name: 'Book: "Introduction to Graph Theory" — West', url: '#' },
+        ]
+      },
+      {
+        id: 't47', num: '47', title: 'Differential Geometry',
+        why: 'Calculus on curved spaces. The mathematical language of Einstein\'s general relativity.',
+        subtopics: [
+          { num: '47.1', title: 'Curves & Frenet-Serret Frame', why: 'Curvature and torsion describe how a curve bends and twists in space.' },
+          { num: '47.2', title: 'Surfaces & Gauss Curvature', why: 'Gaussian curvature is intrinsic — can be measured without embedding in 3D space. Revolutionary idea.' },
+          { num: '47.3', title: 'Manifolds & Tangent Spaces', why: 'Spaces that locally look like ℝⁿ but globally may be curved. The framework for modern geometry.' },
+          { num: '47.4', title: 'Riemannian Metric & Geodesics', why: 'A metric defines distances on a manifold. Geodesics are "straight lines" on curved surfaces.' },
+          { num: '47.5', title: 'Connection to General Relativity', why: 'Spacetime is a 4D Riemannian manifold. Gravity is curvature. Einstein\'s equations are differential geometry.' },
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'XylyXylyX — Differential Geometry for Physicists', url: 'https://www.youtube.com/user/XylyXylyX' },
+          { type: 'yt', icon: '▶', name: 'MIT OCW — Differential Geometry (18.950)', url: 'https://ocw.mit.edu/courses/18-950-differential-geometry-fall-2008/' },
+          { type: 'book', icon: '◉', name: 'Book: "Differential Geometry of Curves & Surfaces" — do Carmo', url: '#' },
+        ]
+      },
+      {
+        id: 't48', num: '48', title: 'Measure Theory & Lebesgue Integration',
+        why: 'Rigorous foundation for probability and integration. Handles what Riemann cannot.',
+        subtopics: [
+          { num: '48.1', title: 'Why Riemann Integration Fails', why: 'Riemann integral cannot handle limit exchanges needed in probability and analysis.' },
+          { num: '48.2', title: 'σ-Algebras & Measures', why: 'A measure assigns "size" to sets consistently. Generalizes length, area, volume.' },
+          { num: '48.3', title: 'Lebesgue Integral', why: 'Integrate by partitioning the range, not the domain. Handles discontinuous functions Riemann cannot.' },
+          { num: '48.4', title: 'Convergence Theorems', why: 'Monotone Convergence and Dominated Convergence — justify exchanging limits and integrals. Critical for analysis and probability.' },
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'Francis Su — Measure Theory (Harvey Mudd)', url: 'https://www.youtube.com/c/HarveyMuddMath' },
+          { type: 'yt', icon: '▶', name: 'MIT OCW — Real Analysis (18.100C)', url: 'https://ocw.mit.edu/courses/18-100c-real-analysis-fall-2012/' },
+          { type: 'book', icon: '◉', name: 'Book: "Real Analysis" — Royden & Fitzpatrick', url: '#' },
+        ]
+      },
+      {
+        id: 't49', num: '49', title: 'Fourier Analysis',
+        why: 'Decompose any function into frequencies. The mathematics of signals, waves, and data compression.',
+        subtopics: [
+          { num: '49.1', title: 'Fourier Series', why: 'Any periodic function = sum of sines and cosines. Coefficients computed by orthogonality (inner products).' },
+          { num: '49.2', title: 'Fourier Transform', why: 'For non-periodic functions: continuous spectrum of frequencies. f̂(ξ) = ∫ f(x) e^(−2πiξx) dx.' },
+          { num: '49.3', title: 'Convolution & Convolution Theorem', why: 'Convolution in space = multiplication in frequency domain. Foundation of signal processing and CNNs.' },
+          { num: '49.4', title: 'Fast Fourier Transform (FFT)', why: 'Compute N-point DFT in O(N log N) instead of O(N²). One of the most important algorithms ever discovered.' },
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: '3Blue1Brown — Fourier Transform Visual', url: 'https://www.youtube.com/watch?v=spUNpyF58BY' },
+          { type: 'yt', icon: '▶', name: 'Reducible — Fast Fourier Transform', url: 'https://www.youtube.com/watch?v=h7apO7q16V0' },
+          { type: 'yt', icon: '▶', name: 'MIT 18.085 — Fourier Analysis (Strang)', url: 'https://ocw.mit.edu/courses/18-085-computational-science-and-engineering-i-fall-2008/' },
+          { type: 'blog', icon: '✦', name: 'Better Explained — Fourier Transform', url: 'https://betterexplained.com/articles/an-interactive-guide-to-the-fourier-transform/' },
+        ]
+      },
+      {
+        id: 't50', num: '50', title: 'Mathematical Foundations & Philosophy',
+        why: 'What is mathematics? Why does it describe reality? The questions at the edge of human thought.',
+        subtopics: [
+          { num: '50.1', title: 'Zermelo-Fraenkel Axioms (ZFC)', why: 'The standard axiom system for all of mathematics. Most mathematics is formalized here.' },
+          { num: '50.2', title: 'Gödel\'s Incompleteness Theorems (Proof)', why: 'Any consistent formal system containing arithmetic has true unprovable statements. Proved via self-reference and Gödel numbering.' },
+          { num: '50.3', title: 'Continuum Hypothesis', why: 'Is there an infinity between ℕ and ℝ? Gödel and Cohen proved it is UNDECIDABLE from ZFC. Neither provable nor disprovable.' },
+          { num: '50.4', title: 'Unreasonable Effectiveness of Mathematics', why: 'Why does mathematics describe physical reality so precisely? Wigner\'s question. No consensus answer exists.' },
+          { num: '50.5', title: 'Mathematical Platonism vs Formalism', why: 'Is mathematics discovered or invented? Are mathematical objects real? The question behind all questions.' },
+        ],
+        thinking: [
+          'Can you think of a mathematical truth you cannot imagine proving?',
+          'Why would the same mathematics work for physics, music, economics, and biology?',
+        ],
+        resources: [
+          { type: 'yt', icon: '▶', name: 'Veritasium — Gödel\'s Incompleteness (Essential)', url: 'https://www.youtube.com/watch?v=HeQX2HjkcNo' },
+          { type: 'yt', icon: '▶', name: 'Numberphile — Continuum Hypothesis', url: 'https://www.youtube.com/watch?v=AaU6tI2pb3M' },
+          { type: 'yt', icon: '▶', name: 'PBS Infinite Series — Math Foundations', url: 'https://www.youtube.com/c/pbsinfiniteseries' },
+          { type: 'book', icon: '◉', name: 'Book: "Gödel Escher Bach" — Douglas Hofstadter (masterpiece)', url: '#' },
+          { type: 'book', icon: '◉', name: 'Book: "Mathematics: Form and Function" — Mac Lane', url: '#' },
+        ]
+      },
+    ]
+  }
+];
+
+// ============================================================
+// STATE
+// ============================================================
+let completed = new Set();
+const TOTAL = 50;
+
+function loadProgress() {
+  try {
+    const saved = localStorage.getItem('mathProgress');
+    if (saved) completed = new Set(JSON.parse(saved));
+  } catch(e) { completed = new Set(); }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem('mathProgress', JSON.stringify([...completed]));
+  } catch(e) {}
+}
+
+// ============================================================
+// RENDER
+// ============================================================
+function buildSidebar() {
+  const container = document.getElementById('sidebarContent');
+  const layerColors = ['l1','l2','l3','l4','l5','l6','l7','l8'];
+  
+  let html = '';
+  roadmap.forEach((layer, li) => {
+    const color = layerColors[li];
+    html += `
+      <div class="sidebar-section">
+        <div class="sidebar-layer ${color}" onclick="scrollToLayer('${layer.id}')">
+          <div class="layer-dot ${color}" style="background:currentColor"></div>
+          ${layer.layer}: ${layer.title}
+        </div>
+        ${layer.topics.map(topic => `
+          <a class="sidebar-item ${completed.has(topic.id) ? 'completed' : ''}" 
+             id="side-${topic.id}"
+             onclick="scrollToTopic('${topic.id}')">
+            <span class="item-check">${completed.has(topic.id) ? '✓' : '○'}</span>
+            <span class="item-num">${topic.num}</span>
+            <span>${topic.title}</span>
+          </a>
+        `).join('')}
+      </div>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+function buildRoadmap() {
+  const container = document.getElementById('roadmapContent');
+  const layerColors = ['l1','l2','l3','l4','l5','l6','l7','l8'];
+  
+  let html = '';
+  roadmap.forEach((layer, li) => {
+    const color = layerColors[li];
+    const layerCompleted = layer.topics.filter(t => completed.has(t.id)).length;
+    const layerTotal = layer.topics.length;
+    const pct = layerTotal > 0 ? Math.round(layerCompleted/layerTotal*100) : 0;
+    
+    html += `
+      <section class="layer-section" id="${layer.id}">
+        <div class="layer-header">
+          <div class="layer-number">${layer.num}</div>
+          <div class="layer-info">
+            <div class="layer-tag ${color}">${layer.layer}</div>
+            <div class="layer-title">${layer.title}</div>
+            <div class="layer-why">${layer.why}</div>
+            <div class="layer-progress">
+              <div class="layer-progress-fill ${color}" style="width:${pct}%;background:currentColor" id="lp-${layer.id}"></div>
+            </div>
+          </div>
+        </div>
+        
+        ${layer.topics.map(topic => buildTopicCard(topic, color)).join('')}
+        
+        <div class="glow-divider"></div>
+      </section>
+    `;
+  });
+  container.innerHTML = html;
+}
+
+function buildTopicCard(topic, color) {
+  const isComplete = completed.has(topic.id);
+  
+  const subtopicHTML = topic.subtopics ? topic.subtopics.map(s => `
+    <div class="subtopic">
+      <span class="sub-num">${s.num}</span>
+      <div class="sub-content">
+        <div class="sub-title">${s.title}</div>
+        <div class="sub-why">${s.why}</div>
+      </div>
+    </div>
+  `).join('') : '';
+  
+  const thinkingHTML = topic.thinking ? `
+    <div class="thinking-box">
+      <div class="thinking-title">⊛ Build Your Thinking</div>
+      <ul class="thinking-items">
+        ${topic.thinking.map(q => `<li>${q}</li>`).join('')}
+      </ul>
+    </div>
+  ` : '';
+  
+  const resourcesHTML = topic.resources ? `
+    <div class="resources-section">
+      <div class="resources-title">◈ Best Resources</div>
+      <div class="resources-grid">
+        ${topic.resources.map(r => `
+          <a class="resource-pill ${r.type}" href="${r.url}" target="_blank" rel="noopener">
+            <span class="res-icon">${r.icon}</span>
+            <div class="res-info">
+              <div class="res-type">${r.type === 'yt' ? 'YouTube' : r.type === 'blog' ? 'Article/Blog' : r.type === 'book' ? 'Book' : 'Course'}</div>
+              <div class="res-name">${r.name}</div>
+            </div>
+          </a>
+        `).join('')}
+      </div>
+    </div>
+  ` : '';
+  
+  return `
+    <div class="topic-card ${isComplete ? 'completed' : ''}" id="${topic.id}">
+      <div class="card-header" onclick="toggleCard('${topic.id}')">
+        <div class="card-check ${color}" onclick="event.stopPropagation(); toggleComplete('${topic.id}')" title="Mark complete">
+          ${isComplete ? '✓' : ''}
+        </div>
+        <div class="card-meta">
+          <div class="card-num">${topic.num} / ${topic.title}</div>
+          <div class="card-why-short">${topic.why}</div>
+        </div>
+        <div class="card-toggle">▾</div>
+      </div>
+      <div class="card-body">
+        ${subtopicHTML ? `<div class="subtopics">${subtopicHTML}</div>` : ''}
+        ${thinkingHTML}
+        ${resourcesHTML}
+      </div>
+    </div>
+  `;
+}
+
+// ============================================================
+// INTERACTIONS
+// ============================================================
+function toggleCard(id) {
+  const card = document.getElementById(id);
+  if (!card) return;
+  card.classList.toggle('open');
+}
+
+function toggleComplete(id) {
+  if (completed.has(id)) {
+    completed.delete(id);
+  } else {
+    completed.add(id);
+  }
+  saveProgress();
+  updateCardState(id);
+  updateProgress();
+  updateSidebar(id);
+}
+
+function updateCardState(id) {
+  const card = document.getElementById(id);
+  if (!card) return;
+  const isComplete = completed.has(id);
+  card.classList.toggle('completed', isComplete);
+  const check = card.querySelector('.card-check');
+  if (check) check.textContent = isComplete ? '✓' : '';
+}
+
+function updateSidebar(id) {
+  const sideItem = document.getElementById(`side-${id}`);
+  if (!sideItem) return;
+  const isComplete = completed.has(id);
+  sideItem.classList.toggle('completed', isComplete);
+  const check = sideItem.querySelector('.item-check');
+  if (check) check.textContent = isComplete ? '✓' : '○';
+}
+
+function updateProgress() {
+  const count = completed.size;
+  const pct = Math.round(count / TOTAL * 100);
+  
+  document.getElementById('progressNum').textContent = pct + '%';
+  document.getElementById('progressSub').textContent = `${count} of ${TOTAL} topics`;
+  document.getElementById('progressFill').style.width = pct + '%';
+  document.getElementById('headerProgress').textContent = `${count} / ${TOTAL} complete`;
+  
+  // Update layer progress bars
+  roadmap.forEach(layer => {
+    const layerCompleted = layer.topics.filter(t => completed.has(t.id)).length;
+    const layerTotal = layer.topics.length;
+    const pct = layerTotal > 0 ? Math.round(layerCompleted/layerTotal*100) : 0;
+    const bar = document.getElementById(`lp-${layer.id}`);
+    if (bar) bar.style.width = pct + '%';
+  });
+}
+
+function scrollToLayer(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function scrollToTopic(id) {
+  const el = document.getElementById(id);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!el.classList.contains('open')) {
+      el.classList.add('open');
+    }
+  }
+}
+
+// ============================================================
+// SEARCH
+// ============================================================
+function handleSearch(query) {
+  const q = query.toLowerCase().trim();
+  
+  if (!q) {
+    // Reset all
+    document.querySelectorAll('.topic-card, .layer-section').forEach(el => {
+      el.style.display = '';
+    });
+    document.querySelectorAll('.highlight').forEach(el => {
+      const parent = el.parentNode;
+      parent.replaceChild(document.createTextNode(el.textContent), el);
+      parent.normalize();
+    });
+    return;
+  }
+  
+  let anyMatch = false;
+  roadmap.forEach(layer => {
+    let layerMatch = false;
+    layer.topics.forEach(topic => {
+      const card = document.getElementById(topic.id);
+      if (!card) return;
+      
+      const titleMatch = topic.title.toLowerCase().includes(q);
+      const whyMatch = topic.why.toLowerCase().includes(q);
+      const subMatch = topic.subtopics && topic.subtopics.some(s => 
+        s.title.toLowerCase().includes(q) || s.why.toLowerCase().includes(q)
+      );
+      
+      const matches = titleMatch || whyMatch || subMatch;
+      card.style.display = matches ? '' : 'none';
+      if (matches) {
+        layerMatch = true;
+        anyMatch = true;
+        if (!card.classList.contains('open')) card.classList.add('open');
+      }
+    });
+    
+    const layerEl = document.getElementById(layer.id);
+    if (layerEl) layerEl.style.display = layerMatch ? '' : 'none';
+  });
+}
+
+// ============================================================
+// INIT
+// ============================================================
+loadProgress();
+buildRoadmap();
+buildSidebar();
+updateProgress();
+
+// Intersection Observer for sidebar highlighting
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      document.querySelectorAll('.sidebar-item').forEach(item => {
+        item.classList.remove('active');
+      });
+      const sideItem = document.getElementById(`side-${id}`);
+      if (sideItem) sideItem.classList.add('active');
+    }
+  });
+}, { rootMargin: '-60px 0px -60% 0px', threshold: 0 });
+
+setTimeout(() => {
+  roadmap.forEach(layer => {
+    layer.topics.forEach(topic => {
+      const el = document.getElementById(topic.id);
+      if (el) observer.observe(el);
+    });
+  });
+}, 100);
+</script>
+</body>
+</html>
